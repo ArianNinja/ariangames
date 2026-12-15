@@ -1,47 +1,209 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d11">
 <title>ArianGames</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090d11;--panel:#111820;--line:#26343d;--text:#f2f6f7;--muted:#9baab1;--a:#36d6c3}
 *{box-sizing:border-box}
-body{margin:0;background:#101719;color:#fff;font-family:Arial,sans-serif}
-header{padding:35px 8%;background:#172326;border-bottom:1px solid #294044}
-h1{margin:0;color:#55d6c2;font-size:35px}
-header p{color:#aabbbb}
-main{max-width:1100px;margin:45px auto;padding:0 20px}
-h2{border-right:4px solid #55d6c2;padding-right:12px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:25px}
-.game{background:#1b292c;border:1px solid #304447;border-radius:14px;overflow:hidden}
-.banner{height:170px;background:linear-gradient(135deg,#102b30,#32665e);display:flex;align-items:center;justify-content:center;color:#75e8d6;font-size:30px;font-weight:bold}
-.info{padding:20px}
-.info p{color:#b6c5c5;line-height:1.8}
-a{display:inline-block;background:#55d6c2;color:#10201f;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:bold}
-a:hover{background:#8af0df}
-footer{text-align:center;padding:35px;color:#829696}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -25%,#18313a 0,transparent 48%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}
+.top{min-height:76px;padding:12px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff12;background:#090d11e8;position:sticky;top:0;z-index:2;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;direction:ltr}
+.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#42e0ce,#168d91);color:#071316}
+nav{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:14px}
+nav a:hover{color:var(--a)}
+main{max-width:1120px;margin:auto;padding:0 24px}
+.hero{text-align:center;padding:112px 10px 100px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--a);font-weight:800;direction:ltr}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.3;margin:17px 0 12px}
+.hero h1 span{color:var(--a)}
+.hero p,.about p{color:var(--muted)}
+.primary{display:inline-flex;justify-content:center;align-items:center;gap:10px;background:linear-gradient(120deg,#38d9c5,#1c9ea4);color:#061416;border:0;border-radius:11px;padding:11px 23px;font-weight:800}
+.section{padding:25px 0 85px}
+.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}
+.heading h2,.about h2{font-size:30px;margin:0}
+.count{color:var(--muted);font-size:13px;border:1px solid var(--line);padding:4px 12px;border-radius:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:18px}
+.card{background:linear-gradient(150deg,#172129,#10161c);border:1px solid #293943;border-radius:17px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{border-color:var(--a);transform:translateY(-3px)}
+.gamebanner{height:165px;background:linear-gradient(135deg,#10252c,#1c4548,#101820);display:grid;place-items:center;color:#65e4d4;font-size:28px;font-weight:800;direction:ltr;position:relative}
+.gamebanner:after{content:"ARIANGAMES ORIGINAL";position:absolute;bottom:10px;font-size:10px;letter-spacing:2px;color:#b1d5d2}
+.cardcontent{padding:19px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:0}
+.genre{font-size:12px;color:var(--a)}
+.desc{font-size:13px;color:var(--muted);white-space:pre-wrap}
+.downloads{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+.dl{background:#142c30;border:1px solid #286267;color:#b9fff4;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700}
+.dl:hover{background:#1b4145}
+.empty{text-align:center;padding:55px 15px;border:1px dashed #35434a;border-radius:16px;color:var(--muted);grid-column:1/-1}
+.about{border-top:1px solid var(--line);padding:55px 0 75px}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,20px);display:flex;justify-content:space-between;color:#84949b;font-size:12px}
+.detail{padding:35px 0 85px}
+.back{display:inline-block;color:var(--a);font-size:14px;margin-bottom:22px}
+.detailbanner{height:260px;border:1px solid #293943;border-radius:18px;background:linear-gradient(125deg,#101c24,#21474a,#101820);display:grid;place-items:center;color:#72e8d8;font-size:clamp(35px,6vw,58px);font-weight:800;direction:ltr;margin-bottom:28px}
+.detail h1{font-size:34px;margin:0}
+.detail .genre{margin-top:5px}
+.detailtext{color:var(--muted);max-width:760px;margin:18px 0 25px}
+.detailinfo{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.infoitem{border:1px solid var(--line);background:#111820;padding:8px 14px;border-radius:9px;font-size:13px}
+.detailactions{margin-top:25px}
+.detailactions .primary{font-size:14px}
+@media(max-width:650px){
+nav{gap:12px}nav a{font-size:12px}
+.hero{padding:75px 5px}
+footer{flex-direction:column;gap:6px}
+main{padding:0 16px}
+.detailbanner{height:190px}
+}
 </style>
 </head>
 <body>
-<header>
-<h1>ARIANGAMES</h1>
-<p>Independent Games • Created by ArianGames</p>
+
+<header class="top">
+<a class="brand" href="./"><span class="mark">AG</span><span>ArianGames</span></a>
+<nav>
+<a href="./#games">بازی‌ها</a>
+<a href="./#about">درباره</a>
+</nav>
 </header>
+
 <main>
-<h2>بازی‌های ما</h2>
-<div class="games">
-<article class="game">
-<div class="banner">SilentNight</div>
-<div class="info">
-<h3>SilentNight</h3>
-<p>یک بازی مستقل در سبک ترسناک ساخته ArianGames.</p>
-<p>پلتفرم: Windows</p>
-<a href="https://gamejolt.com/games/SilentNight/1101059" target="_blank" rel="noopener">مشاهده و دانلود بازی</a>
+<div id="home">
+<section class="hero">
+<div class="eyebrow">INDIE GAMES • MADE BY ARIAN</div>
+<h1>به <span>ArianGames</span> خوش اومدی</h1>
+<p>بازی‌های ساخته‌شده و منتشرشده توسط آرین را اینجا پیدا کن و دریافت کن.</p>
+<a class="primary" href="#games">مشاهده بازی‌ها ↓</a>
+</section>
+
+<section class="section" id="games">
+<div class="heading">
+<div>
+<div class="eyebrow">GAME LIBRARY</div>
+<h2>بازی‌ها</h2>
 </div>
-</article>
+<span class="count" id="count">۰ بازی</span>
 </div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="about" id="about">
+<div class="eyebrow">ABOUT ARIANGAMES</div>
+<h2>دنیای بازی‌های مستقل</h2>
+<p>خانه‌ی بازی‌هایی که توسط ArianGames ساخته یا منتشر می‌شوند.</p>
+</section>
+</div>
+
+<section class="detail" id="detail" hidden></section>
 </main>
-<footer>© ArianGames</footer>
+
+<footer>
+<span>© <span id="year"></span> ArianGames</span>
+<span>ساخته‌شده برای گیمرها</span>
+</footer>
+
+<script>
+const GAMES = [
+{
+ id:"silentnight",
+ title:"SilentNight",
+ genre:"Horror • Indie",
+ description:"SilentNight یک بازی مستقل در سبک ترسناک است که توسط ArianGames ساخته شده است.",
+ platform:"Windows",
+ downloads:[
+  {
+   label:"PC",
+   url:"https://gamejolt.com/games/SilentNight/1101059"
+  }
+ ]
+}
+];
+
+const $ = id => document.getElementById(id);
+$('year').textContent = new Date().getFullYear();
+
+function esc(s=''){
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function safeUrl(value){
+ try{
+  const u=new URL(value);
+  return ['https:','http:'].includes(u.protocol)?u.href:'';
+ }catch{
+  return '';
+ }
+}
+
+function renderHome(){
+ $('count').textContent=GAMES.length.toLocaleString('fa-IR')+' بازی';
+
+ $('grid').innerHTML=GAMES.map(g=>`
+ <article class="card">
+  <a href="?game=${encodeURIComponent(g.id)}" aria-label="صفحه ${esc(g.title)}">
+   <div class="gamebanner">${esc(g.title)}</div>
+  </a>
+  <div class="cardcontent">
+   <a href="?game=${encodeURIComponent(g.id)}"><h3>${esc(g.title)}</h3></a>
+   <div class="genre">${esc(g.genre)}</div>
+   <p class="desc">${esc(g.description)}</p>
+   <div class="downloads">
+    <a class="dl" href="?game=${encodeURIComponent(g.id)}">صفحه بازی ←</a>
+   </div>
+  </div>
+ </article>
+ `).join('') || '<div class="empty">هنوز بازی‌ای اضافه نشده است.</div>';
+}
+
+function renderDetail(g){
+ $('home').hidden=true;
+ $('detail').hidden=false;
+
+ const links=(g.downloads||[]).map(d=>{
+  const url=safeUrl(d.url);
+  return url?`<a class="primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">دانلود برای ${esc(d.label||'PC')} ↗</a>`:'';
+ }).join('');
+
+ $('detail').innerHTML=`
+ <a class="back" href="./">← بازگشت به همه بازی‌ها</a>
+ <div class="detailbanner">${esc(g.title)}</div>
+ <div class="eyebrow">ARIANGAMES ORIGINAL GAME</div>
+ <h1>${esc(g.title)}</h1>
+ <div class="genre">${esc(g.genre)}</div>
+ <p class="detailtext">${esc(g.description)}</p>
+ <div class="detailinfo">
+  <span class="infoitem">سازنده: ArianGames</span>
+  <span class="infoitem">پلتفرم: ${esc(g.platform)}</span>
+  <span class="infoitem">ژانر: ${esc(g.genre)}</span>
+ </div>
+ <div class="detailactions">
+  ${links||'<span class="desc">لینک دانلود به‌زودی اضافه می‌شود.</span>'}
+ </div>
+ `;
+ document.title=g.title+' | ArianGames';
+}
+
+renderHome();
+
+const gameId=new URLSearchParams(location.search).get('game');
+if(gameId){
+ const selected=GAMES.find(g=>g.id===gameId);
+ if(selected){
+  renderDetail(selected);
+ }else{
+  $('home').hidden=true;
+  $('detail').hidden=false;
+  $('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این بازی پیدا نشد.</h2>';
+ }
+}
+</script>
 </body>
 </html>
