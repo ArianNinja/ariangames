@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d11">
+<title>ArianGames</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090d11;--panel:#111820;--line:#26343d;--text:#f2f6f7;--muted:#9baab1;--a:#36d6c3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -25%,#18313a 0,transparent 48%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}.top{min-height:76px;padding:12px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff12;background:#090d11e8;position:sticky;top:0;z-index:2;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;direction:ltr}.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#42e0ce,#168d91);color:#071316}
+nav{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:14px}nav a:hover{color:var(--a)}
+main{max-width:1120px;margin:auto;padding:0 24px}.hero{text-align:center;padding:112px 10px 100px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--a);font-weight:800;direction:ltr}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.3;margin:17px 0 12px}.hero h1 span{color:var(--a)}.hero p,.about p{color:var(--muted)}.primary{display:inline-flex;justify-content:center;align-items:center;gap:10px;background:linear-gradient(120deg,#38d9c5,#1c9ea4);color:#061416;border:0;border-radius:11px;padding:11px 23px;font-weight:800}
+.section{padding:25px 0 85px}.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}.heading h2,.about h2{font-size:30px;margin:0}.count{color:var(--muted);font-size:13px;border:1px solid var(--line);padding:4px 12px;border-radius:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:18px}.card{background:linear-gradient(150deg,#172129,#10161c);border:1px solid #293943;border-radius:17px;padding:22px;min-height:220px;display:flex;flex-direction:column;transition:.2s}.card:hover{border-color:var(--a);transform:translateY(-3px)}.gameicon{width:48px;height:48px;border-radius:14px;background:#25454a;color:#65e4d4;display:grid;place-items:center;font-weight:800;direction:ltr}.card h3{margin:13px 0 0}.genre{font-size:12px;color:var(--a)}.desc{font-size:13px;color:var(--muted);white-space:pre-wrap}.downloads{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.dl{background:#142c30;border:1px solid #286267;color:#b9fff4;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700}.dl:hover{background:#1b4145}.empty{text-align:center;padding:55px 15px;border:1px dashed #35434a;border-radius:16px;color:var(--muted);grid-column:1/-1}
+.about{border-top:1px solid var(--line);padding:55px 0 75px}footer{border-top:1px solid var(--line);padding:22px max(5vw,20px);display:flex;justify-content:space-between;color:#84949b;font-size:12px}
+@media(max-width:650px){nav{gap:12px}nav a{font-size:12px}.hero{padding:75px 5px}footer{flex-direction:column;gap:6px}main{padding:0 16px}}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="#"><span class="mark">AG</span><span>ArianGames</span></a>
+<nav><a href="#games">بازی‌ها</a><a href="#about">درباره</a></nav>
+</header>
+<main>
+<section class="hero"><div class="eyebrow">INDIE GAMES • MADE BY ARIAN</div><h1>به <span>ArianGames</span> خوش اومدی</h1><p>بازی‌های ساخته‌شده و منتشرشده توسط آرین را اینجا پیدا کن و دریافت کن.</p><a class="primary" href="#games">مشاهده بازی‌ها ↓</a></section>
+<section class="section" id="games"><div class="heading"><div><div class="eyebrow">GAME LIBRARY</div><h2>بازی‌ها</h2></div><span class="count" id="count">۰ بازی</span></div><div class="grid" id="grid"><div class="empty">بازی‌ها به‌زودی اضافه می‌شوند.</div></div></section>
+<section class="about" id="about"><div class="eyebrow">ABOUT ARIANGAMES</div><h2>دنیای بازی‌های مستقل</h2><p>خانه‌ی بازی‌هایی که توسط ArianGames ساخته یا منتشر می‌شوند.</p></section>
+</main>
+<footer><span>© <span id="year"></span> ArianGames</span><span>ساخته‌شده برای گیمرها</span></footer>
+<script>
+/*
+  برای اضافه کردن بازی، یک مورد به آرایه GAMES اضافه کن.
+  برای هر پلتفرم، لینک دانلود مستقیم یا لینک صفحه دانلود را در url قرار بده.
+  نمونه:
+  { title:"نام بازی", genre:"ترسناک", description:"توضیحات بازی",
+    downloads:[{label:"PC",url:"https://example.com/game.zip"},
+               {label:"Android",url:"https://example.com/game.apk"}] }
+*/
+const GAMES = [
+  // بازی‌ها را در این قسمت اضافه کن.
+];
+const $ = id => document.getElementById(id);
+$('year').textContent = new Date().getFullYear();
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function safeUrl(value){
+  try { const u = new URL(value); return ['https:','http:'].includes(u.protocol) ? u.href : ''; }
+  catch { return ''; }
+}
+function render(){
+  $('count').textContent = GAMES.length.toLocaleString('fa-IR') + ' بازی';
+  $('grid').innerHTML = GAMES.map(g => {
+    const links = (g.downloads||[]).map(d => {
+      const url = safeUrl(d.url);
+      return url ? `<a class="dl" href="${esc(url)}" target="_blank" rel="noopener noreferrer">دانلود ${esc(d.label||'بازی')}</a>` : '';
+    }).join('');
+    return `<article class="card"><div class="gameicon">AG</div><h3>${esc(g.title||'بازی بدون نام')}</h3><div class="genre">${esc(g.genre||'Indie')}</div>${g.description?`<p class="desc">${esc(g.description)}</p>`:''}<div class="downloads">${links||'<span class="desc">لینک دانلود به‌زودی اضافه می‌شود.</span>'}</div></article>`;
+  }).join('') || '<div class="empty">هنوز بازی‌ای اضافه نشده است.</div>';
+}
+render();
+</script>
+</body>
+</html>
