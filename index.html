@@ -88,6 +88,59 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,20px);display:flex;
 .detailactions{margin-top:25px}
 .detailactions .primary{font-size:14px}
 
+/* دکمه AG POSTS */
+.posts-link{
+display:inline-flex;
+align-items:center;
+gap:7px;
+padding:5px 13px;
+border:1px solid #286267;
+border-radius:9px;
+background:#142c30;
+color:#b9fff4;
+font-size:12px;
+font-weight:800;
+transition:.2s;
+}
+.posts-link:hover{
+background:#1b4145;
+border-color:var(--a);
+transform:translateY(-2px);
+}
+
+/* کارت‌های AG POSTS */
+.post-image{
+height:165px;
+background:linear-gradient(135deg,#10252c,#1c4548,#101820);
+overflow:hidden;
+}
+.post-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+.post-content{
+padding:19px;
+display:flex;
+flex-direction:column;
+flex:1;
+}
+.post-content h3{
+margin:0;
+font-size:18px;
+}
+.post-date{
+color:var(--a);
+font-size:11px;
+margin-top:5px;
+}
+.post-text{
+color:var(--muted);
+font-size:13px;
+white-space:pre-wrap;
+}
+
 /* پنل AG Rewards */
 .rewards-overlay{position:fixed;inset:0;background:#000b;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}
 .rewards-overlay.show{display:flex;animation:fadeIn .2s ease}
@@ -116,6 +169,7 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,20px);display:flex;
 .toast-text small{color:#a7c7c7;font-size:11px}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes panelIn{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
 @media(max-width:650px){
 nav{gap:9px;flex-wrap:wrap;justify-content:flex-end}
 nav a{font-size:12px}
@@ -156,7 +210,10 @@ main{padding:0 16px}
 <section class="section" id="games">
 <div class="heading">
 <div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
 <div class="eyebrow">GAME LIBRARY</div>
+<a class="posts-link" href="?page=posts">📰 AG POSTS</a>
+</div>
 <h2>بازی‌ها</h2>
 </div>
 <span class="count" id="count">۰ بازی</span>
@@ -185,7 +242,24 @@ main{padding:0 16px}
 </a>
 </section>
 </div>
+
 <section class="detail" id="detail" hidden></section>
+
+<!-- صفحه اختصاصی AG POSTS -->
+<section class="detail" id="postsPage" hidden>
+<a class="back" href="./">← بازگشت به صفحه اصلی</a>
+
+<div class="heading">
+<div>
+<div class="eyebrow">ARIANGAMES NEWS</div>
+<h2>📰 AG POSTS</h2>
+<p class="desc">آخرین اخبار و اطلاعیه‌های ArianGames</p>
+</div>
+<span class="count" id="postCount">۰ پست</span>
+</div>
+
+<div class="grid" id="postsGrid"></div>
+</section>
 </main>
 
 <footer>
@@ -232,6 +306,18 @@ downloads:[
 {label:"PC",url:"https://gamejolt.com/games/SilentNight/1101059"}
 ]
 }
+];
+
+/* پست‌های سایت؛ در آینده پست‌های جدید به این آرایه اضافه می‌شوند */
+const POSTS=[
+/*
+{
+title:"عنوان پست",
+date:"۱۶ آذر ۱۴۰۵",
+text:"متن خبر یا اطلاعیه اینجا قرار می‌گیرد.",
+image:"https://example.com/image.jpg"
+}
+*/
 ];
 
 const $=id=>document.getElementById(id);
@@ -368,6 +454,34 @@ $('grid').innerHTML=GAMES.map(g=>`
 `).join('')||'<div class="empty">هنوز بازی‌ای اضافه نشده است.</div>';
 }
 
+/* نمایش پست‌ها */
+function renderPosts(){
+$('postCount').textContent=POSTS.length.toLocaleString('fa-IR')+' پست';
+
+if(!POSTS.length){
+$('postsGrid').innerHTML=`
+<div class="empty">
+<div style="font-size:38px">📰</div>
+<h3 style="color:#36d6c3">هنوز پستی منتشر نشده!</h3>
+<p>به‌زودی اخبار و مطالب جدید ArianGames اینجا قرار می‌گیرند.</p>
+</div>`;
+return;
+}
+
+$('postsGrid').innerHTML=POSTS.map(post=>`
+<article class="card">
+<div class="post-image">
+${safeUrl(post.image)?`<img src="${esc(safeUrl(post.image))}" alt="${esc(post.title)}" loading="lazy">`:''}
+</div>
+<div class="post-content">
+<h3>${esc(post.title)}</h3>
+<div class="post-date">${esc(post.date)}</div>
+<p class="post-text">${esc(post.text)}</p>
+</div>
+</article>
+`).join('');
+}
+
 function renderDetail(g){
 $('home').hidden=true;
 $('detail').hidden=false;
@@ -396,8 +510,11 @@ unlockAchievement('gamer');
 }
 
 /* دستاورد بازدید از درباره، فقط در صفحه اصلی */
-const gameId=new URLSearchParams(location.search).get('game');
-if(!gameId){
+const params=new URLSearchParams(location.search);
+const gameId=params.get('game');
+const page=params.get('page');
+
+if(!gameId&&!page){
 const aboutSection=$('about');
 if(aboutSection&&'IntersectionObserver'in window){
 const aboutObserver=new IntersectionObserver(entries=>{
@@ -417,7 +534,14 @@ $('aparatLink').addEventListener('click',()=>unlockAchievement('aparat'));
 
 renderHome();
 
-if(gameId){
+if(page==='posts'){
+$('home').hidden=true;
+$('detail').hidden=true;
+$('postsPage').hidden=false;
+renderPosts();
+document.title='AG POSTS | ArianGames';
+}
+else if(gameId){
 const selected=GAMES.find(g=>g.id===gameId);
 if(selected)renderDetail(selected);
 else{
