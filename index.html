@@ -19,8 +19,29 @@ button{font:inherit}
 .mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#42e0ce,#168d91);color:#071316}
 nav{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:14px}
 nav a:hover{color:var(--a)}
-.rewards-btn{display:flex;align-items:center;gap:7px;background:#142c30;border:1px solid #286267;color:#b9fff4;border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:700;font-size:13px;transition:.2s}
-.rewards-btn:hover{border-color:var(--a);transform:translateY(-2px)}
+
+/* دکمه شناور AG Rewards */
+.rewards-btn{
+ position:fixed !important;
+ bottom:24px;
+ left:24px;
+ z-index:50;
+ display:flex !important;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ background:linear-gradient(120deg,#183b3d,#12232b);
+ border:1px solid #36d6c3;
+ color:#b9fff4;
+ border-radius:14px;
+ padding:11px 17px;
+ cursor:pointer;
+ font-weight:800;
+ font-size:14px;
+ box-shadow:0 8px 30px #0009;
+ transition:.2s;
+}
+.rewards-btn:hover{border-color:var(--a);transform:translateY(-3px);box-shadow:0 12px 35px #000b}
 main{max-width:1120px;margin:auto;padding:0 24px}
 .hero{text-align:center;padding:112px 10px 100px}
 .eyebrow{font-size:11px;letter-spacing:2px;color:var(--a);font-weight:800;direction:ltr}
@@ -47,8 +68,6 @@ main{max-width:1120px;margin:auto;padding:0 24px}
 .dl:hover{background:#1b4145}
 .empty{text-align:center;padding:55px 15px;border:1px dashed #35434a;border-radius:16px;color:var(--muted);grid-column:1/-1}
 .about{border-top:1px solid var(--line);padding:55px 0 75px}
-
-/* ارتباط با ما */
 .contact{border-top:1px solid var(--line);padding:45px 0 55px;text-align:center}
 .contact h2{font-size:25px;margin:8px 0}
 .contact p{color:var(--muted);font-size:13px;margin:5px 0 22px}
@@ -56,7 +75,6 @@ main{max-width:1120px;margin:auto;padding:0 24px}
 .aparat-link:hover{border-color:var(--a);background:#19383c;transform:translateY(-3px)}
 .aparat-icon{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#42e0ce,#168d91);display:grid;place-items:center;color:#071316}
 .aparat-icon svg{width:23px;height:23px;fill:currentColor}
-
 footer{border-top:1px solid var(--line);padding:22px max(5vw,20px);display:flex;justify-content:space-between;color:#84949b;font-size:12px}
 .detail{padding:35px 0 85px}
 .back{display:inline-block;color:var(--a);font-size:14px;margin-bottom:22px}
@@ -71,7 +89,7 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,20px);display:flex;
 .detailactions .primary{font-size:14px}
 
 /* پنل AG Rewards */
-.rewards-overlay{position:fixed;inset:0;background:#000b;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}
+.rewards-overlay{position:fixed;inset:0;background:#000b;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}
 .rewards-overlay.show{display:flex;animation:fadeIn .2s ease}
 .rewards-panel{width:100%;max-width:540px;max-height:85vh;overflow-y:auto;background:linear-gradient(145deg,#17232b,#0d141a);border:1px solid #31515a;border-radius:20px;padding:23px;box-shadow:0 20px 80px #0009;animation:panelIn .25s ease}
 .rewards-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -91,7 +109,7 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,20px);display:flex;
 .achievement-info small{color:var(--muted);font-size:11px}
 .achievement-status{font-size:11px;color:#82939a;white-space:nowrap}
 .achievement.unlocked .achievement-status{color:var(--a)}
-.reward-toast{position:fixed;z-index:30;top:95px;left:50%;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:linear-gradient(120deg,#183b3d,#12232b);border:1px solid #36d6c3;border-radius:14px;padding:12px 19px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 35px #0009;transition:.35s;min-width:260px;max-width:90vw}
+.reward-toast{position:fixed;z-index:70;top:95px;left:50%;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:linear-gradient(120deg,#183b3d,#12232b);border:1px solid #36d6c3;border-radius:14px;padding:12px 19px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 35px #0009;transition:.35s;min-width:260px;max-width:90vw}
 .reward-toast.show{opacity:1;transform:translate(-50%,0)}
 .toast-icon{font-size:30px}
 .toast-text strong{display:block;font-size:13px}
@@ -101,7 +119,6 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,20px);display:flex;
 @media(max-width:650px){
 nav{gap:9px;flex-wrap:wrap;justify-content:flex-end}
 nav a{font-size:12px}
-.rewards-btn{font-size:11px;padding:6px 9px}
 .hero{padding:75px 5px}
 footer{flex-direction:column;gap:6px}
 main{padding:0 16px}
@@ -110,6 +127,7 @@ main{padding:0 16px}
 .achievement{gap:9px;padding:10px}
 .achievement-icon{width:43px;height:43px}
 .achievement-status{font-size:10px}
+.rewards-btn{bottom:15px;left:15px;font-size:12px;padding:9px 13px}
 }
 </style>
 </head>
@@ -120,9 +138,11 @@ main{padding:0 16px}
 <nav>
 <a href="./#games">بازی‌ها</a>
 <a href="./#about">درباره</a>
-<button class="rewards-btn" id="openRewards" type="button">🏆 AG Rewards</button>
 </nav>
 </header>
+
+<!-- دکمه در بیرون از هدر و تمام بخش‌های صفحه -->
+<button class="rewards-btn" id="openRewards" type="button">🏆 AG Rewards</button>
 
 <main>
 <div id="home">
@@ -154,10 +174,7 @@ main{padding:0 16px}
 <div class="eyebrow">GET IN TOUCH</div>
 <h2>ارتباط با ما</h2>
 <p>برای دنبال‌کردن ویدیوها و اخبار جدید، به کانال آپارات ما سر بزن.</p>
-<a class="aparat-link" id="aparatLink"
-href="https://www.aparat.com/Mr_Noir/videos"
-target="_blank" rel="noopener noreferrer"
-aria-label="مشاهده کانال آپارات">
+<a class="aparat-link" id="aparatLink" href="https://www.aparat.com/Mr_Noir/videos" target="_blank" rel="noopener noreferrer" aria-label="مشاهده کانال آپارات">
 <span class="aparat-icon">
 <svg viewBox="0 0 24 24" aria-hidden="true">
 <path d="M12 2.2a9.8 9.8 0 1 0 0 19.6 9.8 9.8 0 0 0 0-19.6Zm-2.1 14.4V7.4l6.7 4.6-6.7 4.6Z"/>
@@ -168,7 +185,6 @@ aria-label="مشاهده کانال آپارات">
 </a>
 </section>
 </div>
-
 <section class="detail" id="detail" hidden></section>
 </main>
 
@@ -177,273 +193,238 @@ aria-label="مشاهده کانال آپارات">
 <span>ساخته‌شده برای گیمرها</span>
 </footer>
 
-<!-- پنل دستاوردها -->
 <div class="rewards-overlay" id="rewardsOverlay" aria-hidden="true">
- <section class="rewards-panel" role="dialog" aria-modal="true" aria-labelledby="rewardsTitle">
-  <div class="rewards-head">
-   <h2 id="rewardsTitle">🏆 AG Rewards</h2>
-   <button class="close-rewards" id="closeRewards" type="button" aria-label="بستن">×</button>
-  </div>
-  <p class="rewards-subtitle">دستاوردها رو جمع کن و به یک افسانه تبدیل شو!</p>
-  <div class="progress-info">
-   <span>پیشرفت دستاوردها</span>
-   <strong id="rewardProgressText">۰ از ۵</strong>
-  </div>
-  <div class="progress-track"><div class="progress-fill" id="rewardProgress"></div></div>
-  <div class="achievement-list" id="achievementList"></div>
- </section>
+<section class="rewards-panel" role="dialog" aria-modal="true" aria-labelledby="rewardsTitle">
+<div class="rewards-head">
+<h2 id="rewardsTitle">🏆 AG Rewards</h2>
+<button class="close-rewards" id="closeRewards" type="button" aria-label="بستن">×</button>
+</div>
+<p class="rewards-subtitle">دستاوردها رو جمع کن و به یک افسانه تبدیل شو!</p>
+<div class="progress-info">
+<span>پیشرفت دستاوردها</span>
+<strong id="rewardProgressText">۰ از ۵</strong>
+</div>
+<div class="progress-track"><div class="progress-fill" id="rewardProgress"></div></div>
+<div class="achievement-list" id="achievementList"></div>
+</section>
 </div>
 
 <div class="reward-toast" id="rewardToast" role="status" aria-live="polite">
- <span class="toast-icon" id="toastIcon">🏆</span>
- <span class="toast-text">
-  <strong id="toastTitle">دستاورد جدید!</strong>
-  <small id="toastDescription"></small>
- </span>
+<span class="toast-icon" id="toastIcon">🏆</span>
+<span class="toast-text">
+<strong id="toastTitle">دستاورد جدید!</strong>
+<small id="toastDescription"></small>
+</span>
 </div>
 
 <script>
-const BANNER = "https://m.gjcdn.net/content/700/53608317-qktraswa-v4.webp";
+const BANNER="https://m.gjcdn.net/content/700/53608317-qktraswa-v4.webp";
 
-const GAMES = [
+const GAMES=[
 {
- id:"silentnight",
- title:"Silent Night: Shop Shift",
- genre:"Horror • Indie",
- description:"این بازی یک بازی ترسناک ایندی اپیزودیک است که اسم این اپیزود Shop Shift است.",
- platform:"Windows",
- banner:BANNER,
- downloads:[
-  {
-   label:"PC",
-   url:"https://gamejolt.com/games/SilentNight/1101059"
-  }
- ]
+id:"silentnight",
+title:"Silent Night: Shop Shift",
+genre:"Horror • Indie",
+description:"این بازی یک بازی ترسناک ایندی اپیزودیک است که اسم این اپیزود Shop Shift است.",
+platform:"Windows",
+banner:BANNER,
+downloads:[
+{label:"PC",url:"https://gamejolt.com/games/SilentNight/1101059"}
+]
 }
 ];
 
-const $ = id => document.getElementById(id);
-$('year').textContent = new Date().getFullYear();
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
 
 function esc(s=''){
- return String(s).replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 function safeUrl(value){
- try{
-  const u=new URL(value);
-  return ['https:','http:'].includes(u.protocol)?u.href:'';
- }catch{
-  return '';
- }
+try{
+const u=new URL(value);
+return ['https:','http:'].includes(u.protocol)?u.href:'';
+}catch{return '';}
 }
 
 /* سیستم AG Rewards */
 const REWARD_KEY='ariangames_rewards_v1';
 
 const ACHIEVEMENTS=[
- {id:'first_visit',icon:'🏆',title:'اولین بازدید',description:'برای اولین بار وارد ArianGames شدی!'},
- {id:'gamer',icon:'🎮',title:'گیمر حرفه‌ای',description:'صفحه یکی از بازی‌ها رو مشاهده کردی.'},
- {id:'explorer',icon:'🔍',title:'کاوشگر',description:'از بخش درباره ArianGames بازدید کردی.'},
- {id:'aparat',icon:'💚',title:'طرفدار آپارات',description:'روی لینک کانال آپارات کلیک کردی.'},
- {id:'legend',icon:'💎',title:'افسانه ArianGames',description:'تمام چهار دستاورد قبلی رو به دست آوردی.'}
+{id:'first_visit',icon:'🏆',title:'اولین بازدید',description:'برای اولین بار وارد ArianGames شدی!'},
+{id:'gamer',icon:'🎮',title:'گیمر حرفه‌ای',description:'صفحه یکی از بازی‌ها رو مشاهده کردی.'},
+{id:'explorer',icon:'🔍',title:'کاوشگر',description:'از بخش درباره ArianGames بازدید کردی.'},
+{id:'aparat',icon:'💚',title:'طرفدار آپارات',description:'روی لینک کانال آپارات کلیک کردی.'},
+{id:'legend',icon:'💎',title:'افسانه ArianGames',description:'تمام چهار دستاورد قبلی رو به دست آوردی.'}
 ];
 
 function loadRewards(){
- try{
-  const saved=JSON.parse(localStorage.getItem(REWARD_KEY)||'{}');
-  return saved&&typeof saved==='object'?saved:{};
- }catch{
-  return {};
- }
+try{
+const saved=JSON.parse(localStorage.getItem(REWARD_KEY)||'{}');
+return saved&&typeof saved==='object'?saved:{};
+}catch{return {};}
 }
 
 let unlocked=loadRewards();
 
 function saveRewards(){
- try{
-  localStorage.setItem(REWARD_KEY,JSON.stringify(unlocked));
- }catch(e){
-  console.warn('ذخیره دستاوردها امکان‌پذیر نبود.',e);
- }
+try{localStorage.setItem(REWARD_KEY,JSON.stringify(unlocked));}
+catch(e){console.warn('ذخیره دستاوردها امکان‌پذیر نبود.',e);}
 }
 
 let toastTimer;
 
 function showRewardToast(item){
- $('toastIcon').textContent=item.icon;
- $('toastTitle').textContent='دستاورد جدید: '+item.title;
- $('toastDescription').textContent=item.description;
- $('rewardToast').classList.add('show');
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>$('rewardToast').classList.remove('show'),3500);
+$('toastIcon').textContent=item.icon;
+$('toastTitle').textContent='دستاورد جدید: '+item.title;
+$('toastDescription').textContent=item.description;
+$('rewardToast').classList.add('show');
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>$('rewardToast').classList.remove('show'),3500);
 }
 
 function unlockAchievement(id){
- if(unlocked[id])return;
+if(unlocked[id])return;
+const item=ACHIEVEMENTS.find(a=>a.id===id);
+if(!item)return;
+unlocked[id]=true;
 
- const item=ACHIEVEMENTS.find(a=>a.id===id);
- if(!item)return;
+const basic=['first_visit','gamer','explorer','aparat'];
+if(id!=='legend'&&basic.every(key=>unlocked[key]))unlocked.legend=true;
 
- unlocked[id]=true;
+saveRewards();
+renderAchievements();
+showRewardToast(item);
 
- const basic=['first_visit','gamer','explorer','aparat'];
- if(id!=='legend'&&basic.every(key=>unlocked[key])){
-  unlocked.legend=true;
- }
-
- saveRewards();
- renderAchievements();
- showRewardToast(item);
-
- if(unlocked.legend&&id!=='legend'){
-  setTimeout(()=>{
-   const legend=ACHIEVEMENTS.find(a=>a.id==='legend');
-   showRewardToast(legend);
-  },3700);
- }
+if(unlocked.legend&&id!=='legend'){
+setTimeout(()=>{
+showRewardToast(ACHIEVEMENTS.find(a=>a.id==='legend'));
+},3700);
+}
 }
 
 function renderAchievements(){
- const total=ACHIEVEMENTS.length;
- const count=ACHIEVEMENTS.filter(a=>unlocked[a.id]).length;
+const total=ACHIEVEMENTS.length;
+const count=ACHIEVEMENTS.filter(a=>unlocked[a.id]).length;
+$('rewardProgressText').textContent=count.toLocaleString('fa-IR')+' از '+total.toLocaleString('fa-IR');
+$('rewardProgress').style.width=(count/total*100)+'%';
 
- $('rewardProgressText').textContent=count.toLocaleString('fa-IR')+' از '+total.toLocaleString('fa-IR');
- $('rewardProgress').style.width=(count/total*100)+'%';
-
- $('achievementList').innerHTML=ACHIEVEMENTS.map(item=>{
-  const done=!!unlocked[item.id];
-  return `
-   <article class="achievement ${done?'unlocked':''}">
-    <div class="achievement-icon">${item.icon}</div>
-    <div class="achievement-info">
-     <strong>${item.title}</strong>
-     <small>${item.description}</small>
-    </div>
-    <span class="achievement-status">${done?'✓ دریافت شد':'🔒 قفل'}</span>
-   </article>
-  `;
- }).join('');
+$('achievementList').innerHTML=ACHIEVEMENTS.map(item=>{
+const done=!!unlocked[item.id];
+return `
+<article class="achievement ${done?'unlocked':''}">
+<div class="achievement-icon">${item.icon}</div>
+<div class="achievement-info">
+<strong>${item.title}</strong>
+<small>${item.description}</small>
+</div>
+<span class="achievement-status">${done?'✓ دریافت شد':'🔒 قفل'}</span>
+</article>`;
+}).join('');
 }
 
 function openRewards(){
- renderAchievements();
- $('rewardsOverlay').classList.add('show');
- $('rewardsOverlay').setAttribute('aria-hidden','false');
- $('closeRewards').focus();
+renderAchievements();
+$('rewardsOverlay').classList.add('show');
+$('rewardsOverlay').setAttribute('aria-hidden','false');
+$('closeRewards').focus();
 }
 
 function closeRewards(){
- $('rewardsOverlay').classList.remove('show');
- $('rewardsOverlay').setAttribute('aria-hidden','true');
- $('openRewards').focus();
+$('rewardsOverlay').classList.remove('show');
+$('rewardsOverlay').setAttribute('aria-hidden','true');
+$('openRewards').focus();
 }
 
 $('openRewards').addEventListener('click',openRewards);
 $('closeRewards').addEventListener('click',closeRewards);
 
 $('rewardsOverlay').addEventListener('click',e=>{
- if(e.target===$('rewardsOverlay'))closeRewards();
+if(e.target===$('rewardsOverlay'))closeRewards();
 });
 
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&$('rewardsOverlay').classList.contains('show')){
-  closeRewards();
- }
+if(e.key==='Escape'&&$('rewardsOverlay').classList.contains('show'))closeRewards();
 });
 
 /* اولین بازدید */
-if(!unlocked.first_visit){
- unlockAchievement('first_visit');
-}
+if(!unlocked.first_visit)unlockAchievement('first_visit');
 
 function renderHome(){
- $('count').textContent=GAMES.length.toLocaleString('fa-IR')+' بازی';
-
- $('grid').innerHTML=GAMES.map(g=>`
- <article class="card">
-  <a href="?game=${encodeURIComponent(g.id)}" aria-label="صفحه ${esc(g.title)}">
-   <div class="gamebanner">
-    <img src="${esc(safeUrl(g.banner))}" alt="${esc(g.title)}" loading="lazy">
-   </div>
-  </a>
-  <div class="cardcontent">
-   <a href="?game=${encodeURIComponent(g.id)}"><h3>${esc(g.title)}</h3></a>
-   <div class="genre">${esc(g.genre)}</div>
-   <p class="desc">${esc(g.description)}</p>
-   <div class="downloads">
-    <a class="dl" href="?game=${encodeURIComponent(g.id)}">صفحه بازی ←</a>
-   </div>
-  </div>
- </article>
- `).join('') || '<div class="empty">هنوز بازی‌ای اضافه نشده است.</div>';
+$('count').textContent=GAMES.length.toLocaleString('fa-IR')+' بازی';
+$('grid').innerHTML=GAMES.map(g=>`
+<article class="card">
+<a href="?game=${encodeURIComponent(g.id)}" aria-label="صفحه ${esc(g.title)}">
+<div class="gamebanner"><img src="${esc(safeUrl(g.banner))}" alt="${esc(g.title)}" loading="lazy"></div>
+</a>
+<div class="cardcontent">
+<a href="?game=${encodeURIComponent(g.id)}"><h3>${esc(g.title)}</h3></a>
+<div class="genre">${esc(g.genre)}</div>
+<p class="desc">${esc(g.description)}</p>
+<div class="downloads"><a class="dl" href="?game=${encodeURIComponent(g.id)}">صفحه بازی ←</a></div>
+</div>
+</article>
+`).join('')||'<div class="empty">هنوز بازی‌ای اضافه نشده است.</div>';
 }
 
 function renderDetail(g){
- $('home').hidden=true;
- $('detail').hidden=false;
+$('home').hidden=true;
+$('detail').hidden=false;
 
- const links=(g.downloads||[]).map(d=>{
-  const url=safeUrl(d.url);
-  return url?`<a class="primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">دانلود برای ${esc(d.label||'PC')} ↗</a>`:'';
- }).join('');
+const links=(g.downloads||[]).map(d=>{
+const url=safeUrl(d.url);
+return url?`<a class="primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">دانلود برای ${esc(d.label||'PC')} ↗</a>`:'';
+}).join('');
 
- $('detail').innerHTML=`
- <a class="back" href="./">← بازگشت به همه بازی‌ها</a>
- <div class="detailbanner">
-  <img src="${esc(safeUrl(g.banner))}" alt="${esc(g.title)}" fetchpriority="high">
- </div>
- <div class="eyebrow">ARIANGAMES ORIGINAL GAME</div>
- <h1>${esc(g.title)}</h1>
- <div class="genre">${esc(g.genre)}</div>
- <p class="detailtext">${esc(g.description)}</p>
- <div class="detailinfo">
-  <span class="infoitem">سازنده: ArianGames</span>
-  <span class="infoitem">پلتفرم: ${esc(g.platform)}</span>
-  <span class="infoitem">ژانر: ${esc(g.genre)}</span>
- </div>
- <div class="detailactions">
-  ${links||'<span class="desc">لینک دانلود به‌زودی اضافه می‌شود.</span>'}
- </div>
- `;
-
- document.title=g.title+' | ArianGames';
- unlockAchievement('gamer');
+$('detail').innerHTML=`
+<a class="back" href="./">← بازگشت به همه بازی‌ها</a>
+<div class="detailbanner"><img src="${esc(safeUrl(g.banner))}" alt="${esc(g.title)}" fetchpriority="high"></div>
+<div class="eyebrow">ARIANGAMES ORIGINAL GAME</div>
+<h1>${esc(g.title)}</h1>
+<div class="genre">${esc(g.genre)}</div>
+<p class="detailtext">${esc(g.description)}</p>
+<div class="detailinfo">
+<span class="infoitem">سازنده: ArianGames</span>
+<span class="infoitem">پلتفرم: ${esc(g.platform)}</span>
+<span class="infoitem">ژانر: ${esc(g.genre)}</span>
+</div>
+<div class="detailactions">${links||'<span class="desc">لینک دانلود به‌زودی اضافه می‌شود.</span>'}</div>
+`;
+document.title=g.title+' | ArianGames';
+unlockAchievement('gamer');
 }
 
-/* دستاورد بازدید از درباره */
+/* دستاورد بازدید از درباره، فقط در صفحه اصلی */
+const gameId=new URLSearchParams(location.search).get('game');
+if(!gameId){
 const aboutSection=$('about');
 if(aboutSection&&'IntersectionObserver'in window){
- const aboutObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-   if(entry.isIntersecting){
-    unlockAchievement('explorer');
-    aboutObserver.disconnect();
-   }
-  });
- },{threshold:.35});
- aboutObserver.observe(aboutSection);
+const aboutObserver=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+unlockAchievement('explorer');
+aboutObserver.disconnect();
+}
+});
+},{threshold:.35});
+aboutObserver.observe(aboutSection);
+}
 }
 
 /* دستاورد آپارات */
-$('aparatLink').addEventListener('click',()=>{
- unlockAchievement('aparat');
-});
+$('aparatLink').addEventListener('click',()=>unlockAchievement('aparat'));
 
 renderHome();
 
-const gameId=new URLSearchParams(location.search).get('game');
 if(gameId){
- const selected=GAMES.find(g=>g.id===gameId);
- if(selected){
-  renderDetail(selected);
- }else{
-  $('home').hidden=true;
-  $('detail').hidden=false;
-  $('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این بازی پیدا نشد.</h2>';
- }
+const selected=GAMES.find(g=>g.id===gameId);
+if(selected)renderDetail(selected);
+else{
+$('home').hidden=true;
+$('detail').hidden=false;
+$('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این بازی پیدا نشد.</h2>';
+}
 }
 </script>
 </body>
