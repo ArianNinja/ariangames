@@ -1,6 +1,5 @@
-from pathlib import Path
 
-html = r'''<!doctype html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -21,7 +20,6 @@ button{font:inherit}
 nav{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:14px}
 nav a:hover{color:var(--a)}
 
-/* دکمه شناور AG Rewards */
 .rewards-btn{
  position:fixed !important;
  bottom:24px;
@@ -142,6 +140,38 @@ font-size:13px;
 white-space:pre-wrap;
 }
 
+/* دکمه لایک پست */
+.post-like{
+display:inline-flex;
+align-items:center;
+gap:8px;
+align-self:flex-start;
+margin-top:12px;
+padding:8px 15px;
+border:1px solid #35464e;
+border-radius:10px;
+background:#172129;
+color:#c5d0d4;
+cursor:pointer;
+font-size:13px;
+font-weight:700;
+transition:.2s;
+}
+.post-like:hover{
+border-color:var(--a);
+background:#142c30;
+transform:translateY(-2px);
+}
+.post-like.liked{
+border-color:#36d6c3;
+background:#173b3b;
+color:#8ff5e7;
+}
+.post-like .heart{
+font-size:17px;
+line-height:1;
+}
+
 /* پنل AG Rewards */
 .rewards-overlay{position:fixed;inset:0;background:#000b;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}
 .rewards-overlay.show{display:flex;animation:fadeIn .2s ease}
@@ -196,7 +226,6 @@ main{padding:0 16px}
 </nav>
 </header>
 
-<!-- دکمه در بیرون از هدر و تمام بخش‌های صفحه -->
 <button class="rewards-btn" id="openRewards" type="button">🏆 AG Rewards</button>
 
 <main>
@@ -246,10 +275,8 @@ main{padding:0 16px}
 
 <section class="detail" id="detail" hidden></section>
 
-<!-- صفحه اختصاصی AG POSTS -->
 <section class="detail" id="postsPage" hidden>
 <a class="back" href="./">← بازگشت به صفحه اصلی</a>
-
 <div class="heading">
 <div>
 <div class="eyebrow">ARIANGAMES NEWS</div>
@@ -258,7 +285,6 @@ main{padding:0 16px}
 </div>
 <span class="count" id="postCount">۰ پست</span>
 </div>
-
 <div class="grid" id="postsGrid"></div>
 </section>
 </main>
@@ -309,9 +335,9 @@ downloads:[
 }
 ];
 
-/* پست‌های سایت */
 const POSTS=[
 {
+id:"first_post",
 title:"شروع رسمی فعالیت ArianGames!",
 date:"۲۵ آذر ۱۴۰۵",
 text:"رسماً فعالیت در سایت ArianGames شروع شد! اولین بازی در سایت آپلود شد و به‌زودی کلی خبر جدید داخل سایت قرار می‌دم. از وقتی سایت رو ساختم، با کمک ChatGPT کلی تغییر و به‌روزرسانی روش انجام دادم و قراره کلی آپدیت و قابلیت جدید دیگه هم به سایت اضافه بشه! این تازه شروع راهه! ممنون از حمایت همگی! 💚",
@@ -433,7 +459,6 @@ document.addEventListener('keydown',e=>{
 if(e.key==='Escape'&&$('rewardsOverlay').classList.contains('show'))closeRewards();
 });
 
-/* اولین بازدید */
 if(!unlocked.first_visit)unlockAchievement('first_visit');
 
 function renderHome(){
@@ -453,6 +478,34 @@ $('grid').innerHTML=GAMES.map(g=>`
 `).join('')||'<div class="empty">هنوز بازی‌ای اضافه نشده است.</div>';
 }
 
+/* سیستم لایک AG POSTS */
+const POST_LIKE_KEY='ariangames_post_likes_v1';
+
+function loadPostLikes(){
+try{
+const saved=JSON.parse(localStorage.getItem(POST_LIKE_KEY)||'{}');
+return saved&&typeof saved==='object'?saved:{};
+}catch{return {};}
+}
+
+let postLikes=loadPostLikes();
+
+function savePostLikes(){
+try{
+localStorage.setItem(POST_LIKE_KEY,JSON.stringify(postLikes));
+}catch(e){
+console.warn('ذخیره لایک‌ها امکان‌پذیر نبود.',e);
+}
+}
+
+function updateLikeButton(button,liked){
+button.classList.toggle('liked',liked);
+button.setAttribute('aria-pressed',liked?'true':'false');
+button.innerHTML=liked
+?'<span class="heart">💚</span> لایک شد'
+:'<span class="heart">🤍</span> لایک';
+}
+
 /* نمایش پست‌ها */
 function renderPosts(){
 $('postCount').textContent=POSTS.length.toLocaleString('fa-IR')+' پست';
@@ -467,7 +520,11 @@ $('postsGrid').innerHTML=`
 return;
 }
 
-$('postsGrid').innerHTML=POSTS.map(post=>`
+$('postsGrid').innerHTML=POSTS.map((post,index)=>{
+const postId=post.id||('post_'+index);
+const liked=!!postLikes[postId];
+
+return `
 <article class="card">
 <div class="post-image">
 ${safeUrl(post.image)?`<img src="${esc(safeUrl(post.image))}" alt="${esc(post.title)}" loading="lazy">`:''}
@@ -476,9 +533,32 @@ ${safeUrl(post.image)?`<img src="${esc(safeUrl(post.image))}" alt="${esc(post.ti
 <h3>${esc(post.title)}</h3>
 <div class="post-date">${esc(post.date)}</div>
 <p class="post-text">${esc(post.text)}</p>
+<button
+class="post-like ${liked?'liked':''}"
+type="button"
+data-post-like="${esc(postId)}"
+aria-pressed="${liked?'true':'false'}">
+${liked?'<span class="heart">💚</span> لایک شد':'<span class="heart">🤍</span> لایک'}
+</button>
 </div>
-</article>
-`).join('');
+</article>`;
+}).join('');
+
+/* فعال‌کردن دکمه‌های لایک */
+$('postsGrid').querySelectorAll('[data-post-like]').forEach(button=>{
+button.addEventListener('click',()=>{
+const id=button.getAttribute('data-post-like');
+
+if(postLikes[id]){
+delete postLikes[id];
+}else{
+postLikes[id]=true;
+}
+
+savePostLikes();
+updateLikeButton(button,!!postLikes[id]);
+});
+});
 }
 
 function renderDetail(g){
@@ -504,6 +584,7 @@ $('detail').innerHTML=`
 </div>
 <div class="detailactions">${links||'<span class="desc">لینک دانلود به‌زودی اضافه می‌شود.</span>'}</div>
 `;
+
 document.title=g.title+' | ArianGames';
 unlockAchievement('gamer');
 }
@@ -552,8 +633,3 @@ $('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این 
 </script>
 </body>
 </html>
-'''
-
-out = Path("/mnt/data/index.html")
-out.write_text(html, encoding="utf-8")
-print(f"فایل کامل index.html آماده شد: {out} ({out.stat().st_size:,} bytes)")
