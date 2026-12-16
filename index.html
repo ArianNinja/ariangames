@@ -1,5 +1,6 @@
+from pathlib import Path
 
-<!doctype html>
+html = r'''<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -308,16 +309,14 @@ downloads:[
 }
 ];
 
-/* پست‌های سایت؛ در آینده پست‌های جدید به این آرایه اضافه می‌شوند */
+/* پست‌های سایت */
 const POSTS=[
-/*
 {
-title:"عنوان پست",
-date:"۱۶ آذر ۱۴۰۵",
-text:"متن خبر یا اطلاعیه اینجا قرار می‌گیرد.",
-image:"https://example.com/image.jpg"
+title:"شروع رسمی فعالیت ArianGames!",
+date:"۲۵ آذر ۱۴۰۵",
+text:"رسماً فعالیت در سایت ArianGames شروع شد! اولین بازی در سایت آپلود شد و به‌زودی کلی خبر جدید داخل سایت قرار می‌دم. از وقتی سایت رو ساختم، با کمک ChatGPT کلی تغییر و به‌روزرسانی روش انجام دادم و قراره کلی آپدیت و قابلیت جدید دیگه هم به سایت اضافه بشه! این تازه شروع راهه! ممنون از حمایت همگی! 💚",
+image:"ariangames-first-post.webp"
 }
-*/
 ];
 
 const $=id=>document.getElementById(id);
@@ -329,7 +328,7 @@ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'
 
 function safeUrl(value){
 try{
-const u=new URL(value);
+const u=new URL(value,location.href);
 return ['https:','http:'].includes(u.protocol)?u.href:'';
 }catch{return '';}
 }
@@ -553,3 +552,8 @@ $('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این 
 </script>
 </body>
 </html>
+'''
+
+out = Path("/mnt/data/index.html")
+out.write_text(html, encoding="utf-8")
+print(f"فایل کامل index.html آماده شد: {out} ({out.stat().st_size:,} bytes)")
