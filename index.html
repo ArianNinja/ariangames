@@ -19,27 +19,7 @@ button{font:inherit}
 .mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#42e0ce,#168d91);color:#071316}
 nav{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:14px}
 nav a:hover{color:var(--a)}
-
-.rewards-btn{
- position:fixed !important;
- bottom:24px;
- left:24px;
- z-index:50;
- display:flex !important;
- align-items:center;
- justify-content:center;
- gap:8px;
- background:linear-gradient(120deg,#183b3d,#12232b);
- border:1px solid #36d6c3;
- color:#b9fff4;
- border-radius:14px;
- padding:11px 17px;
- cursor:pointer;
- font-weight:800;
- font-size:14px;
- box-shadow:0 8px 30px #0009;
- transition:.2s;
-}
+.rewards-btn{position:fixed!important;bottom:24px;left:24px;z-index:50;display:flex!important;align-items:center;justify-content:center;gap:8px;background:linear-gradient(120deg,#183b3d,#12232b);border:1px solid #36d6c3;color:#b9fff4;border-radius:14px;padding:11px 17px;cursor:pointer;font-weight:800;font-size:14px;box-shadow:0 8px 30px #0009;transition:.2s}
 .rewards-btn:hover{border-color:var(--a);transform:translateY(-3px);box-shadow:0 12px 35px #000b}
 main{max-width:1120px;margin:auto;padding:0 24px}
 .hero{text-align:center;padding:112px 10px 100px}
@@ -65,6 +45,7 @@ main{max-width:1120px;margin:auto;padding:0 24px}
 .downloads{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
 .dl{background:#142c30;border:1px solid #286267;color:#b9fff4;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700}
 .dl:hover{background:#1b4145}
+.coming-soon{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#183b3d,#12232b);border:1px solid #36d6c3;color:#8ff5e7;border-radius:9px;padding:7px 15px;font-size:12px;font-weight:800;letter-spacing:1px}
 .empty{text-align:center;padding:55px 15px;border:1px dashed #35434a;border-radius:16px;color:var(--muted);grid-column:1/-1}
 .about{border-top:1px solid var(--line);padding:55px 0 75px}
 .contact{border-top:1px solid var(--line);padding:45px 0 55px;text-align:center}
@@ -86,93 +67,18 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,20px);display:flex;
 .infoitem{border:1px solid var(--line);background:#111820;padding:8px 14px;border-radius:9px;font-size:13px}
 .detailactions{margin-top:25px}
 .detailactions .primary{font-size:14px}
-
-/* دکمه AG POSTS */
-.posts-link{
-display:inline-flex;
-align-items:center;
-gap:7px;
-padding:5px 13px;
-border:1px solid #286267;
-border-radius:9px;
-background:#142c30;
-color:#b9fff4;
-font-size:12px;
-font-weight:800;
-transition:.2s;
-}
-.posts-link:hover{
-background:#1b4145;
-border-color:var(--a);
-transform:translateY(-2px);
-}
-
-/* کارت‌های AG POSTS */
-.post-image{
-height:165px;
-background:linear-gradient(135deg,#10252c,#1c4548,#101820);
-overflow:hidden;
-}
-.post-image img{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block;
-}
-.post-content{
-padding:19px;
-display:flex;
-flex-direction:column;
-flex:1;
-}
-.post-content h3{
-margin:0;
-font-size:18px;
-}
-.post-date{
-color:var(--a);
-font-size:11px;
-margin-top:5px;
-}
-.post-text{
-color:var(--muted);
-font-size:13px;
-white-space:pre-wrap;
-}
-
-/* دکمه لایک پست */
-.post-like{
-display:inline-flex;
-align-items:center;
-gap:8px;
-align-self:flex-start;
-margin-top:12px;
-padding:8px 15px;
-border:1px solid #35464e;
-border-radius:10px;
-background:#172129;
-color:#c5d0d4;
-cursor:pointer;
-font-size:13px;
-font-weight:700;
-transition:.2s;
-}
-.post-like:hover{
-border-color:var(--a);
-background:#142c30;
-transform:translateY(-2px);
-}
-.post-like.liked{
-border-color:#36d6c3;
-background:#173b3b;
-color:#8ff5e7;
-}
-.post-like .heart{
-font-size:17px;
-line-height:1;
-}
-
-/* پنل AG Rewards */
+.posts-link{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border:1px solid #286267;border-radius:9px;background:#142c30;color:#b9fff4;font-size:12px;font-weight:800;transition:.2s}
+.posts-link:hover{background:#1b4145;border-color:var(--a);transform:translateY(-2px)}
+.post-image{height:165px;background:linear-gradient(135deg,#10252c,#1c4548,#101820);overflow:hidden}
+.post-image img{width:100%;height:100%;object-fit:cover;display:block}
+.post-content{padding:19px;display:flex;flex-direction:column;flex:1}
+.post-content h3{margin:0;font-size:18px}
+.post-date{color:var(--a);font-size:11px;margin-top:5px}
+.post-text{color:var(--muted);font-size:13px;white-space:pre-wrap}
+.post-like{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:12px;padding:8px 15px;border:1px solid #35464e;border-radius:10px;background:#172129;color:#c5d0d4;cursor:pointer;font-size:13px;font-weight:700;transition:.2s}
+.post-like:hover{border-color:var(--a);background:#142c30;transform:translateY(-2px)}
+.post-like.liked{border-color:#36d6c3;background:#173b3b;color:#8ff5e7}
+.post-like .heart{font-size:17px;line-height:1}
 .rewards-overlay{position:fixed;inset:0;background:#000b;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}
 .rewards-overlay.show{display:flex;animation:fadeIn .2s ease}
 .rewards-panel{width:100%;max-width:540px;max-height:85vh;overflow-y:auto;background:linear-gradient(145deg,#17232b,#0d141a);border:1px solid #31515a;border-radius:20px;padding:23px;box-shadow:0 20px 80px #0009;animation:panelIn .25s ease}
@@ -200,7 +106,6 @@ line-height:1;
 .toast-text small{color:#a7c7c7;font-size:11px}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes panelIn{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-
 @media(max-width:650px){
 nav{gap:9px;flex-wrap:wrap;justify-content:flex-end}
 nav a{font-size:12px}
@@ -332,6 +237,15 @@ banner:BANNER,
 downloads:[
 {label:"PC",url:"https://gamejolt.com/games/SilentNight/1101059"}
 ]
+},
+{
+id:"midnightpizza",
+title:"Silent Night: Midnight Pizza",
+genre:"Horror • Indie",
+description:"اپیزود دوم از سری بازی ترسناک ایندی Silent Night. اسم این اپیزود Midnight Pizza است.",
+platform:"به‌زودی",
+banner:"https://m.gjcdn.net/fireside-post-image/700/54201541-w5c7t3mf-v4.webp",
+comingSoon:true
 }
 ];
 
@@ -463,16 +377,21 @@ if(!unlocked.first_visit)unlockAchievement('first_visit');
 
 function renderHome(){
 $('count').textContent=GAMES.length.toLocaleString('fa-IR')+' بازی';
+
 $('grid').innerHTML=GAMES.map(g=>`
 <article class="card">
-<a href="?game=${encodeURIComponent(g.id)}" aria-label="صفحه ${esc(g.title)}">
-<div class="gamebanner"><img src="${esc(safeUrl(g.banner))}" alt="${esc(g.title)}" loading="lazy"></div>
-</a>
+<div class="gamebanner">
+<img src="${esc(safeUrl(g.banner))}" alt="${esc(g.title)}" loading="lazy">
+</div>
 <div class="cardcontent">
-<a href="?game=${encodeURIComponent(g.id)}"><h3>${esc(g.title)}</h3></a>
+<h3>${esc(g.title)}</h3>
 <div class="genre">${esc(g.genre)}</div>
 <p class="desc">${esc(g.description)}</p>
-<div class="downloads"><a class="dl" href="?game=${encodeURIComponent(g.id)}">صفحه بازی ←</a></div>
+<div class="downloads">
+${g.comingSoon
+?'<span class="coming-soon">COMING SOON</span>'
+:`<a class="dl" href="?game=${encodeURIComponent(g.id)}">صفحه بازی ←</a>`}
+</div>
 </div>
 </article>
 `).join('')||'<div class="empty">هنوز بازی‌ای اضافه نشده است.</div>';
@@ -533,18 +452,13 @@ ${safeUrl(post.image)?`<img src="${esc(safeUrl(post.image))}" alt="${esc(post.ti
 <h3>${esc(post.title)}</h3>
 <div class="post-date">${esc(post.date)}</div>
 <p class="post-text">${esc(post.text)}</p>
-<button
-class="post-like ${liked?'liked':''}"
-type="button"
-data-post-like="${esc(postId)}"
-aria-pressed="${liked?'true':'false'}">
+<button class="post-like ${liked?'liked':''}" type="button" data-post-like="${esc(postId)}" aria-pressed="${liked?'true':'false'}">
 ${liked?'<span class="heart">💚</span> لایک شد':'<span class="heart">🤍</span> لایک'}
 </button>
 </div>
 </article>`;
 }).join('');
 
-/* فعال‌کردن دکمه‌های لایک */
 $('postsGrid').querySelectorAll('[data-post-like]').forEach(button=>{
 button.addEventListener('click',()=>{
 const id=button.getAttribute('data-post-like');
@@ -623,11 +537,11 @@ document.title='AG POSTS | ArianGames';
 }
 else if(gameId){
 const selected=GAMES.find(g=>g.id===gameId);
-if(selected)renderDetail(selected);
+if(selected&&!selected.comingSoon)renderDetail(selected);
 else{
 $('home').hidden=true;
 $('detail').hidden=false;
-$('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این بازی پیدا نشد.</h2>';
+$('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این بازی هنوز منتشر نشده است.</h2><p class="desc">به‌زودی منتظر Silent Night: Midnight Pizza باشید! 🍕</p>';
 }
 }
 </script>
