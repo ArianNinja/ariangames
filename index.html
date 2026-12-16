@@ -32,8 +32,9 @@ main{max-width:1120px;margin:auto;padding:0 24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:18px}
 .card{background:linear-gradient(150deg,#172129,#10161c);border:1px solid #293943;border-radius:17px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
 .card:hover{border-color:var(--a);transform:translateY(-3px)}
-.gamebanner{height:165px;background:linear-gradient(135deg,#10252c,#1c4548,#101820);display:grid;place-items:center;color:#65e4d4;font-size:28px;font-weight:800;direction:ltr;position:relative}
-.gamebanner:after{content:"ARIANGAMES ORIGINAL";position:absolute;bottom:10px;font-size:10px;letter-spacing:2px;color:#b1d5d2}
+.gamebanner{height:165px;background:linear-gradient(135deg,#10252c,#1c4548,#101820);display:grid;place-items:center;color:#65e4d4;font-size:28px;font-weight:800;direction:ltr;position:relative;overflow:hidden}
+.gamebanner img{width:100%;height:100%;object-fit:cover;display:block}
+.gamebanner:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090d1170,transparent 55%);pointer-events:none}
 .cardcontent{padding:19px;display:flex;flex-direction:column;flex:1}
 .card h3{margin:0}
 .genre{font-size:12px;color:var(--a)}
@@ -46,7 +47,8 @@ main{max-width:1120px;margin:auto;padding:0 24px}
 footer{border-top:1px solid var(--line);padding:22px max(5vw,20px);display:flex;justify-content:space-between;color:#84949b;font-size:12px}
 .detail{padding:35px 0 85px}
 .back{display:inline-block;color:var(--a);font-size:14px;margin-bottom:22px}
-.detailbanner{height:260px;border:1px solid #293943;border-radius:18px;background:linear-gradient(125deg,#101c24,#21474a,#101820);display:grid;place-items:center;color:#72e8d8;font-size:clamp(35px,6vw,58px);font-weight:800;direction:ltr;margin-bottom:28px}
+.detailbanner{height:260px;border:1px solid #293943;border-radius:18px;overflow:hidden;background:linear-gradient(125deg,#101c24,#21474a,#101820);margin-bottom:28px}
+.detailbanner img{width:100%;height:100%;object-fit:cover;display:block}
 .detail h1{font-size:34px;margin:0}
 .detail .genre{margin-top:5px}
 .detailtext{color:var(--muted);max-width:760px;margin:18px 0 25px}
@@ -109,6 +111,8 @@ main{padding:0 16px}
 </footer>
 
 <script>
+const BANNER = "https://m.gjcdn.net/content/700/53608317-qktraswa-v4.webp";
+
 const GAMES = [
 {
  id:"silentnight",
@@ -116,6 +120,7 @@ const GAMES = [
  genre:"Horror • Indie",
  description:"SilentNight یک بازی مستقل در سبک ترسناک است که توسط ArianGames ساخته شده است.",
  platform:"Windows",
+ banner:BANNER,
  downloads:[
   {
    label:"PC",
@@ -149,7 +154,9 @@ function renderHome(){
  $('grid').innerHTML=GAMES.map(g=>`
  <article class="card">
   <a href="?game=${encodeURIComponent(g.id)}" aria-label="صفحه ${esc(g.title)}">
-   <div class="gamebanner">${esc(g.title)}</div>
+   <div class="gamebanner">
+    <img src="${esc(safeUrl(g.banner))}" alt="${esc(g.title)}" loading="lazy">
+   </div>
   </a>
   <div class="cardcontent">
    <a href="?game=${encodeURIComponent(g.id)}"><h3>${esc(g.title)}</h3></a>
@@ -174,7 +181,9 @@ function renderDetail(g){
 
  $('detail').innerHTML=`
  <a class="back" href="./">← بازگشت به همه بازی‌ها</a>
- <div class="detailbanner">${esc(g.title)}</div>
+ <div class="detailbanner">
+  <img src="${esc(safeUrl(g.banner))}" alt="${esc(g.title)}" fetchpriority="high">
+ </div>
  <div class="eyebrow">ARIANGAMES ORIGINAL GAME</div>
  <h1>${esc(g.title)}</h1>
  <div class="genre">${esc(g.genre)}</div>
