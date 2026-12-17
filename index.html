@@ -274,18 +274,6 @@ description:"اپیزود دوم از سری بازی ترسناک ایندی Si
 platform:"به‌زودی",
 banner:"https://m.gjcdn.net/fireside-post-image/700/54201541-w5c7t3mf-v4.webp",
 comingSoon:true
-},
-{
-id:"nightsatraven",
-title:"Nights At Raven",
-genre:"HORROR • FNAF FAN GAME",
-description:"Nights At Raven یک فن‌گیم ترسناک با الهام از سری Five Nights at Freddy's است. در این بازی باید با استفاده از دوربین‌های امنیتی مراقب انیماترونیک‌ها باشید و در محیطی مرموز و پر از اتفاقات غیرمنتظره، شب‌ها را پشت سر بگذارید. این فقط آغاز ماجراست...",
-platform:"Windows",
-banner:"./Raven1.webp",
-fanGame:true,
-downloads:[
-{buttonText:"دانلود نسخه دمو برای PC",url:"https://gamejolt.com/games/Raven/1121792"}
-]
 }
 ];
 
@@ -564,20 +552,18 @@ $('detail').hidden=false;
 
 const links=(g.downloads||[]).map(d=>{
 const url=safeUrl(d.url);
-return url?`<a class="primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(d.buttonText||('دانلود برای '+(d.label||'PC')))} ↗</a>`:'';
+return url?`<a class="primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">دانلود برای ${esc(d.label||'PC')} ↗</a>`:'';
 }).join('');
 
 $('detail').innerHTML=`
 <a class="back" href="./">← بازگشت به همه بازی‌ها</a>
 <div class="detailbanner"><img src="${esc(safeUrl(g.banner))}" alt="${esc(g.title)}" fetchpriority="high"></div>
-<div class="eyebrow">${g.fanGame?'FNAF FAN GAME':'ARIANGAMES ORIGINAL GAME'}</div>
+<div class="eyebrow">ARIANGAMES ORIGINAL GAME</div>
 <h1>${esc(g.title)}</h1>
 <div class="genre">${esc(g.genre)}</div>
 <p class="detailtext">${esc(g.description)}</p>
 <div class="detailinfo">
-${g.fanGame
-?'<span class="infoitem">نوع پروژه: فن‌گیم</span>'
-:'<span class="infoitem">سازنده: ArianGames</span>'}
+<span class="infoitem">سازنده: ArianGames</span>
 <span class="infoitem">پلتفرم: ${esc(g.platform)}</span>
 <span class="infoitem">ژانر: ${esc(g.genre)}</span>
 </div>
@@ -634,7 +620,7 @@ if(selected&&!selected.comingSoon)renderDetail(selected);
 else{
 $('home').hidden=true;
 $('detail').hidden=false;
-$('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این بازی در دسترس نیست.</h2><p class="desc">لطفاً از صفحه اصلی یکی از بازی‌های موجود را انتخاب کنید.</p>';
+$('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این بازی هنوز منتشر نشده است.</h2><p class="desc">به‌زودی منتظر Silent Night: Midnight Pizza باشید! 🍕</p>';
 }
 }
 </script>
