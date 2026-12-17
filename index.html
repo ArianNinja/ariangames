@@ -79,6 +79,21 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,20px);display:flex;
 .post-like:hover{border-color:var(--a);background:#142c30;transform:translateY(-2px)}
 .post-like.liked{border-color:#36d6c3;background:#173b3b;color:#8ff5e7}
 .post-like .heart{font-size:17px;line-height:1}
+
+/* AG UPDATE LOG */
+.update-card{background:linear-gradient(150deg,#172129,#10161c);border:1px solid #293943;border-radius:17px;padding:21px;transition:.2s;position:relative;overflow:hidden}
+.update-card:before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,#168d91,#42e0ce)}
+.update-card:hover{border-color:var(--a);transform:translateY(-3px)}
+.update-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.update-version{display:inline-flex;align-items:center;background:#142c30;border:1px solid #286267;color:#8ff5e7;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:800;direction:ltr}
+.update-type{color:var(--muted);font-size:11px}
+.update-card h3{font-size:17px;margin:0 0 5px}
+.update-date{color:var(--a);font-size:11px;margin-bottom:12px}
+.update-text{color:var(--muted);font-size:13px;white-space:pre-wrap;margin:0}
+.update-footer{border-top:1px solid #26343d;margin-top:17px;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#84949b;font-size:11px}
+.update-status{color:#8ff5e7}
+
+/* AG Rewards */
 .rewards-overlay{position:fixed;inset:0;background:#000b;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}
 .rewards-overlay.show{display:flex;animation:fadeIn .2s ease}
 .rewards-panel{width:100%;max-width:540px;max-height:85vh;overflow-y:auto;background:linear-gradient(145deg,#17232b,#0d141a);border:1px solid #31515a;border-radius:20px;padding:23px;box-shadow:0 20px 80px #0009;animation:panelIn .25s ease}
@@ -148,6 +163,7 @@ main{padding:0 16px}
 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
 <div class="eyebrow">GAME LIBRARY</div>
 <a class="posts-link" href="?page=posts">📰 AG POSTS</a>
+<a class="posts-link" href="?page=updates">🛠 AG UPDATE LOG</a>
 </div>
 <h2>بازی‌ها</h2>
 </div>
@@ -191,6 +207,19 @@ main{padding:0 16px}
 <span class="count" id="postCount">۰ پست</span>
 </div>
 <div class="grid" id="postsGrid"></div>
+</section>
+
+<section class="detail" id="updatesPage" hidden>
+<a class="back" href="./">← بازگشت به صفحه اصلی</a>
+<div class="heading">
+<div>
+<div class="eyebrow">ARIANGAMES UPDATE HISTORY</div>
+<h2>🛠 AG UPDATE LOG</h2>
+<p class="desc">تاریخچه تغییرات و به‌روزرسانی‌های سایت و بازی‌های ArianGames</p>
+</div>
+<span class="count" id="updateCount">۰ آپدیت</span>
+</div>
+<div class="grid" id="updatesGrid"></div>
 </section>
 </main>
 
@@ -256,6 +285,18 @@ title:"شروع رسمی فعالیت ArianGames!",
 date:"۲۵ آذر ۱۴۰۵",
 text:"رسماً فعالیت در سایت ArianGames شروع شد! اولین بازی در سایت آپلود شد و به‌زودی کلی خبر جدید داخل سایت قرار می‌دم. از وقتی سایت رو ساختم، با کمک ChatGPT کلی تغییر و به‌روزرسانی روش انجام دادم و قراره کلی آپدیت و قابلیت جدید دیگه هم به سایت اضافه بشه! این تازه شروع راهه! ممنون از حمایت همگی! 💚",
 image:"https://m.gjcdn.net/fireside-post-image/700/55231263-pa9gvwwc-v4.webp"
+}
+];
+
+/* تاریخچه آپدیت‌های ArianGames */
+const UPDATES=[
+{
+id:"first_update",
+version:"UPDATE #001",
+type:"WEBSITE UPDATE",
+title:"بالاخره بخش برسی آپدیت های سایت اضافه شد",
+date:"۲۶ آذر ۱۴۰۵",
+text:"بخش AG UPDATE LOG به سایت ArianGames اضافه شد! از این به بعد می‌تونید تاریخچه تغییرات و به‌روزرسانی‌های سایت و بازی‌ها رو از این قسمت دنبال کنید. این اولین آپدیت رسمی ثبت‌شده در این بخشه. 💚"
 }
 ];
 
@@ -475,6 +516,37 @@ updateLikeButton(button,!!postLikes[id]);
 });
 }
 
+/* نمایش تاریخچه آپدیت‌ها */
+function renderUpdates(){
+$('updateCount').textContent=UPDATES.length.toLocaleString('fa-IR')+' آپدیت';
+
+if(!UPDATES.length){
+$('updatesGrid').innerHTML=`
+<div class="empty">
+<div style="font-size:38px">🛠</div>
+<h3 style="color:#36d6c3">هنوز آپدیتی ثبت نشده!</h3>
+<p>به‌زودی تاریخچه تغییرات ArianGames اینجا قرار می‌گیرد.</p>
+</div>`;
+return;
+}
+
+$('updatesGrid').innerHTML=UPDATES.map(update=>`
+<article class="update-card">
+<div class="update-top">
+<span class="update-version">${esc(update.version)}</span>
+<span class="update-type">${esc(update.type||'UPDATE')}</span>
+</div>
+<h3>${esc(update.title)}</h3>
+<div class="update-date">📅 ${esc(update.date)}</div>
+<p class="update-text">${esc(update.text)}</p>
+<div class="update-footer">
+<span> ArianGames </span>
+<span class="update-status">✓ ثبت‌شده</span>
+</div>
+</article>
+`).join('');
+}
+
 function renderDetail(g){
 $('home').hidden=true;
 $('detail').hidden=false;
@@ -534,6 +606,14 @@ $('detail').hidden=true;
 $('postsPage').hidden=false;
 renderPosts();
 document.title='AG POSTS | ArianGames';
+}
+else if(page==='updates'){
+$('home').hidden=true;
+$('detail').hidden=true;
+$('postsPage').hidden=true;
+$('updatesPage').hidden=false;
+renderUpdates();
+document.title='AG UPDATE LOG | ArianGames';
 }
 else if(gameId){
 const selected=GAMES.find(g=>g.id===gameId);
