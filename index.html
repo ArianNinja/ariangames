@@ -6,100 +6,208 @@
 <meta name="theme-color" content="#090d11">
 <title>ArianGames</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#090d11;--panel:#10171d;--panel2:#141e25;--text:#eaf3f5;--muted:#91a2aa;--a:#36d6c3;--line:#223139;--shadow:0 15px 40px #0005}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090d11;--panel:#111820;--line:#26343d;--text:#f2f6f7;--muted:#9baab1;--a:#36d6c3}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Vazirmatn',sans-serif;line-height:1.8}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -25%,#18313a 0,transparent 48%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit}
-[hidden]{display:none!important}
-.top{position:sticky;top:0;z-index:20;background:#090d11eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:13px max(calc((100% - 1120px)/2),22px);gap:20px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;white-space:nowrap}
-.mark{width:37px;height:37px;border-radius:12px;background:var(--a);color:#071414;display:grid;place-items:center;font-size:15px;font-weight:900}
-nav{display:flex;align-items:center;gap:22px;font-size:13px;color:var(--muted)}
-nav a,nav button{transition:.2s}
-nav a:hover,nav button:hover{color:var(--a)}
-.theme-open{border:1px solid #36d6c355;background:#36d6c310;color:var(--a);border-radius:10px;padding:7px 12px;cursor:pointer;font-size:12px;font-weight:800}
-.hero{text-align:center;padding:112px 10px 35px}
-.eyebrow{font-size:11px;letter-spacing:2px;color:var(--a);font-weight:900}
-.hero h1{font-size:clamp(34px,6vw,65px);line-height:1.3;margin:12px 0}
+button{font:inherit}
+.top{min-height:76px;padding:12px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff12;background:#090d11e8;position:sticky;top:0;z-index:2;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;direction:ltr}
+.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#42e0ce,#168d91);color:#071316}
+nav{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:14px}
+nav a:hover{color:var(--a)}
+.rewards-btn{position:fixed!important;bottom:24px;left:24px;z-index:50;display:flex!important;align-items:center;justify-content:center;gap:8px;background:linear-gradient(120deg,#183b3d,#12232b);border:1px solid #36d6c3;color:#b9fff4;border-radius:14px;padding:11px 17px;cursor:pointer;font-weight:800;font-size:14px;box-shadow:0 8px 30px #0009;transition:.2s}
+.rewards-btn:hover{border-color:var(--a);transform:translateY(-3px);box-shadow:0 12px 35px #000b}
+main{max-width:1120px;margin:auto;padding:0 24px}
+.hero{text-align:center;padding:112px 10px 100px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--a);font-weight:800;direction:ltr}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.3;margin:17px 0 12px}
 .hero h1 span{color:var(--a)}
-.hero p{color:var(--muted);max-width:560px;margin:0 auto 28px;font-size:15px}
-.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--a);color:#061513;border:0;border-radius:12px;padding:11px 22px;font-weight:900;font-size:13px;transition:.2s}
-.primary:hover{transform:translateY(-3px);box-shadow:0 8px 25px #36d6c333}
-main{max-width:1120px;margin:auto;padding:0 25px}
-.section{padding:35px 0 75px}
-.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:25px}
-.heading h2{font-size:27px;margin:5px 0 0}
-.count{font-size:11px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:5px 12px;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:#36d6c366;box-shadow:var(--shadow)}
-.gamebanner{height:170px;background:#111b20;overflow:hidden}
-.gamebanner img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
-.card:hover .gamebanner img{transform:scale(1.04)}
-.cardcontent{padding:18px}
-.card h3{margin:0 0 5px;font-size:17px}
-.genre{font-size:11px;color:var(--a);font-weight:800}
-.desc{font-size:12px;color:var(--muted);line-height:2;margin:10px 0}
-.downloads{display:flex;align-items:center;gap:10px;margin-top:15px}
-.dl{background:#36d6c315;border:1px solid #36d6c355;color:var(--a);padding:7px 13px;border-radius:9px;font-size:11px;font-weight:800}
-.coming-soon{font-size:11px;color:#e5b968;border:1px solid #e5b96855;background:#e5b96812;padding:6px 12px;border-radius:8px;font-weight:900;letter-spacing:1px}
-.about,.contact{padding:65px 25px;border-top:1px solid var(--line);text-align:center}
-.about h2,.contact h2{font-size:28px;margin:8px 0}
-.about p,.contact p{color:var(--muted);font-size:13px;max-width:580px;margin:0 auto}
-.aparat-link{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:10px 17px;border:1px solid #36d6c355;background:#36d6c310;border-radius:12px;color:var(--a);font-weight:800;font-size:13px;transition:.2s}
-.aparat-link:hover{transform:translateY(-3px);background:#36d6c322}
-.aparat-icon{width:28px;height:28px;background:#36d6c3;border-radius:9px;display:grid;place-items:center}
-.aparat-icon svg{width:18px;height:18px;fill:#071414}
-footer{max-width:1120px;margin:auto;border-top:1px solid var(--line);padding:25px;display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
-.posts-link{display:inline-flex;align-items:center;gap:6px;color:var(--a);font-size:12px;font-weight:800;border:1px solid #36d6c344;border-radius:9px;padding:6px 11px;background:#36d6c30c}
-.detail{padding:35px 0 80px;min-height:65vh}
-.back{display:inline-block;color:var(--a);font-size:12px;margin-bottom:22px}
-.detailbanner{width:100%;height:300px;border-radius:18px;overflow:hidden;background:var(--panel);margin-bottom:28px}
-.detailbanner img{width:100%;height:100%;object-fit:cover}
-.detail h1{font-size:32px;margin:5px 0}
-.detailtext{color:var(--muted);font-size:14px;max-width:750px;line-height:2.2}
-.detailinfo{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
-.infoitem{font-size:11px;background:var(--panel);border:1px solid var(--line);padding:7px 12px;border-radius:9px;color:var(--muted)}
-.detailactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
-.post-image{height:190px;background:var(--panel2);overflow:hidden}
+.hero p,.about p{color:var(--muted)}
+.primary{display:inline-flex;justify-content:center;align-items:center;gap:10px;background:linear-gradient(120deg,#38d9c5,#1c9ea4);color:#061416;border:0;border-radius:11px;padding:11px 23px;font-weight:800}
+.section{padding:25px 0 85px}
+.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}
+.heading h2,.about h2{font-size:30px;margin:0}
+.count{color:var(--muted);font-size:13px;border:1px solid var(--line);padding:4px 12px;border-radius:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:18px}
+.card{background:linear-gradient(150deg,#172129,#10161c);border:1px solid #293943;border-radius:17px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{border-color:var(--a);transform:translateY(-3px)}
+.gamebanner{height:165px;background:linear-gradient(135deg,#10252c,#1c4548,#101820);display:grid;place-items:center;color:#65e4d4;font-size:28px;font-weight:800;direction:ltr;position:relative;overflow:hidden}
+.gamebanner img{width:100%;height:100%;object-fit:cover;display:block}
+.gamebanner:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090d1170,transparent 55%);pointer-events:none}
+.cardcontent{padding:19px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:0}
+.genre{font-size:12px;color:var(--a)}
+.desc{font-size:13px;color:var(--muted);white-space:pre-wrap}
+.downloads{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+.dl{background:#142c30;border:1px solid #286267;color:#b9fff4;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:700}
+.dl:hover{background:#1b4145}
+.coming-soon{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#183b3d,#12232b);border:1px solid #36d6c3;color:#8ff5e7;border-radius:9px;padding:7px 15px;font-size:12px;font-weight:800;letter-spacing:1px}
+.empty{text-align:center;padding:55px 15px;border:1px dashed #35434a;border-radius:16px;color:var(--muted);grid-column:1/-1}
+.about{border-top:1px solid var(--line);padding:55px 0 75px}
+.contact{border-top:1px solid var(--line);padding:45px 0 55px;text-align:center}
+.contact h2{font-size:25px;margin:8px 0}
+.contact p{color:var(--muted);font-size:13px;margin:5px 0 22px}
+.aparat-link{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:10px 20px;border:1px solid #286267;border-radius:13px;background:linear-gradient(145deg,#14272d,#101820);color:#b9fff4;transition:.2s;font-weight:700}
+.aparat-link:hover{border-color:var(--a);background:#19383c;transform:translateY(-3px)}
+.aparat-icon{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#42e0ce,#168d91);display:grid;place-items:center;color:#071316}
+.aparat-icon svg{width:23px;height:23px;fill:currentColor}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,20px);display:flex;justify-content:space-between;color:#84949b;font-size:12px}
+.detail{padding:35px 0 85px}
+.back{display:inline-block;color:var(--a);font-size:14px;margin-bottom:22px}
+.detailbanner{height:260px;border:1px solid #293943;border-radius:18px;overflow:hidden;background:linear-gradient(125deg,#101c24,#21474a,#101820);margin-bottom:28px}
+.detailbanner img{width:100%;height:100%;object-fit:cover;display:block}
+.detail h1{font-size:34px;margin:0}
+.detail .genre{margin-top:5px}
+.detailtext{color:var(--muted);max-width:760px;margin:18px 0 25px}
+.detailinfo{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.infoitem{border:1px solid var(--line);background:#111820;padding:8px 14px;border-radius:9px;font-size:13px}
+.detailactions{margin-top:25px}
+.detailactions .primary{font-size:14px}
+.posts-link{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border:1px solid #286267;border-radius:9px;background:#142c30;color:#b9fff4;font-size:12px;font-weight:800;transition:.2s}
+.posts-link:hover{background:#1b4145;border-color:var(--a);transform:translateY(-2px)}
+.post-image{height:165px;background:linear-gradient(135deg,#10252c,#1c4548,#101820);overflow:hidden}
 .post-image img{width:100%;height:100%;object-fit:cover;display:block}
-.post-content{padding:18px}
-.post-content h3{margin:0;font-size:17px}
-.post-date,.update-date{font-size:11px;color:var(--muted);margin-top:5px}
-.post-text{font-size:13px;color:var(--muted);line-height:2.1;white-space:pre-wrap}
-.post-like{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:7px 13px;cursor:pointer;font-size:12px;transition:.2s}
-.post-like:hover,.post-like.liked{border-color:#36d6c3;color:var(--a)}
-.heart{margin-left:5px}
-.update-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.2s}
-.update-card:hover{border-color:#36d6c366;transform:translateY(-3px)}
-.update-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.update-version{color:var(--a);font-size:12px;font-weight:900;letter-spacing:1px}
-.update-type{color:var(--muted);font-size:10px;border:1px solid var(--line);border-radius:20px;padding:4px 9px}
-.update-card h3{font-size:16px;margin:0}
-.update-text{font-size:13px;color:var(--muted);line-height:2.1}
-.update-footer{border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
-.update-status{color:var(--a)}
-.empty{grid-column:1/-1;text-align:center;background:var(--panel);border:1px dashed var(--line);border-radius:15px;padding:35px;color:var(--muted);font-size:13px}
-.rewards-btn{position:fixed;z-index:30;bottom:22px;left:22px;background:#142b2b;border:1px solid #36d6c377;color:var(--a);border-radius:12px;padding:11px 16px;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 8px 25px #0005;transition:.2s}
-.rewards-btn:hover{transform:translateY(-3px);background:#1b3c3b}
-.rewards-overlay,.themes-overlay{position:fixed;inset:0;z-index:60;background:#000b;backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:.25s}
-.rewards-overlay.show,.themes-overlay.show{opacity:1;visibility:visible}
-.rewards-panel,.themes-panel{width:min(100%,480px);max-height:85vh;overflow:auto;background:#10191f;border:1px solid #2c4149;border-radius:20px;padding:22px;box-shadow:0 25px 80px #0009;transform:translateY(15px) scale(.97);transition:.25s}
-.rewards-overlay.show .rewards-panel,.themes-overlay.show .themes-panel{transform:translateY(0) scale(1)}
-.rewards-head,.themes-head{display:flex;align-items:center;justify-content:space-between;gap:15px}
-.rewards-head h2,.themes-head h2{margin:0;font-size:20px}
-.close-rewards,.close-themes{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#1a262d;color:var(--text);font-size:22px;cursor:pointer}
-.rewards-subtitle,.themes-subtitle{color:var(--muted);font-size:12px;margin:8px 0 20px}
-.progress-info{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:8px}
-.progress-info strong{color:var(--a)}
-.progress-track{height:8px;border-radius:20px;background:#26353c;overflow:hidden;margin-bottom:20px}
-.progress-fill{height:100%;width:0;background:var(--a);border-radius:20px;transition:.4s}
-.achievement-list{display:grid;gap:10px}
-.achievement{display:flex;align-items:center;gap:12px;padding:12px;background:#172229;border:1px solid #26363e;border-radius:13px;transition:.2s}
-.achievement.unlocked{border-color:#36d6c355;background:#142827}
+.post-content{padding:19px;display:flex;flex-direction:column;flex:1}
+.post-content h3{margin:0;font-size:18px}
+.post-date{color:var(--a);font-size:11px;margin-top:5px}
+.post-text{color:var(--muted);font-size:13px;white-space:pre-wrap}
+.post-like{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:12px;padding:8px 15px;border:1px solid #35464e;border-radius:10px;background:#172129;color:#c5d0d4;cursor:pointer;font-size:13px;font-weight:700;transition:.2s}
+.post-like:hover{border-color:var(--a);background:#142c30;transform:translateY(-2px)}
+.post-like.liked{border-color:#36d6c3;background:#173b3b;color:#8ff5e7}
+.post-like .heart{font-size:17px;line-height:1}
+
+/* AG THEMES */
+.theme-open{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border:1px solid #286267;border-radius:9px;background:#142c30;color:#b9fff4;font-size:12px;font-weight:800;cursor:pointer;transition:.2s}
+.theme-open:hover{background:#1b4145;border-color:var(--a);transform:translateY(-2px)}
+.themes-overlay{position:fixed;inset:0;background:#000b;z-index:80;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}
+.themes-overlay.show{display:flex;animation:fadeIn .2s ease}
+.themes-panel{width:100%;max-width:520px;max-height:85vh;overflow-y:auto;background:linear-gradient(145deg,#17232b,#0d141a);border:1px solid #31515a;border-radius:20px;padding:23px;box-shadow:0 20px 80px #0009;animation:panelIn .25s ease}
+.themes-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.themes-head h2{margin:0;font-size:23px}
+.close-themes{width:35px;height:35px;border-radius:10px;border:1px solid var(--line);background:#172129;color:white;cursor:pointer;font-size:20px}
+.themes-subtitle{color:var(--muted);font-size:13px;margin:5px 0 18px}
+.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.theme-option{display:flex;align-items:center;gap:11px;min-width:0;padding:12px;border:1px solid #35464e;border-radius:13px;background:#111b22;color:var(--text);cursor:pointer;text-align:right;transition:.2s}
+.theme-option:hover{transform:translateY(-2px);border-color:var(--a)}
+.theme-option.active{border-color:var(--a);background:#142c30;box-shadow:0 0 0 1px var(--a) inset}
+.theme-swatch{width:39px;height:39px;flex-shrink:0;border-radius:11px;border:1px solid #ffffff30;display:grid;place-items:center}
+.theme-swatch span{width:16px;height:16px;border-radius:50%;background:var(--swatch-accent);box-shadow:0 0 12px var(--swatch-accent)}
+.theme-option-name{display:block;font-size:13px;font-weight:800}
+.theme-option-desc{display:block;font-size:10px;color:var(--muted)}
+.theme-check{margin-right:auto;color:var(--a);font-weight:900}
+@media(max-width:650px){
+ .theme-options{grid-template-columns:1fr}
+ .themes-panel{padding:17px}
+ .theme-open{font-size:11px;padding:5px 9px}
+}
+
+/* پالت‌های جایگزین؛ تم پیش‌فرض فیروزه‌ای بدون تغییر باقی می‌ماند */
+html[data-theme="ocean"]{
+ --bg:#080f1c;--panel:#101c2c;--line:#263b55;--text:#edf4ff;--muted:#9aadc5;--a:#6da7ff;
+ --glow:#122b50;--accent-deep:#245da8;--accent-soft:#142c49;--accent-border:#315b8b;--accent-text:#c6ddff;
+ --panel-top:#18283b;--panel-bottom:#101a29;--button-top:#79b2ff;--button-bottom:#3677d6;
+ --top-bg:#080f1ce8;--achievement-bg:#142c49;--toast-bg:#142c49;
+}
+html[data-theme="purple"]{
+ --bg:#100b18;--panel:#1a1424;--line:#3b2b50;--text:#f6efff;--muted:#b6a5c9;--a:#bd83ff;
+ --glow:#2a1740;--accent-deep:#7441a8;--accent-soft:#2a1b3d;--accent-border:#65428a;--accent-text:#e3c9ff;
+ --panel-top:#261a35;--panel-bottom:#171020;--button-top:#d0a0ff;--button-bottom:#874acb;
+ --top-bg:#100b18e8;--achievement-bg:#2a1b3d;--toast-bg:#2a1b3d;
+}
+html[data-theme="crimson"]{
+ --bg:#160b0e;--panel:#211216;--line:#4a2a32;--text:#fff0f2;--muted:#c5a5aa;--a:#ff6577;
+ --glow:#3d151c;--accent-deep:#a83245;--accent-soft:#391820;--accent-border:#87404e;--accent-text:#ffd0d6;
+ --panel-top:#321920;--panel-bottom:#1d1014;--button-top:#ff8290;--button-bottom:#c43d55;
+ --top-bg:#160b0ee8;--achievement-bg:#391820;--toast-bg:#391820;
+}
+html[data-theme="gray"]{
+ --bg:#101214;--panel:#1a1e22;--line:#394148;--text:#f0f2f4;--muted:#a5adb4;--a:#b9c1c9;
+ --glow:#292e33;--accent-deep:#606a73;--accent-soft:#292f35;--accent-border:#59636c;--accent-text:#e2e7eb;
+ --panel-top:#292f35;--panel-bottom:#171a1e;--button-top:#d2d8de;--button-bottom:#7e8993;
+ --top-bg:#101214e8;--achievement-bg:#292f35;--toast-bg:#292f35;
+}
+html[data-theme="ocean"] body,html[data-theme="purple"] body,html[data-theme="crimson"] body,html[data-theme="gray"] body{
+ background:radial-gradient(ellipse at 50% -25%,var(--glow) 0,transparent 48%),var(--bg);color:var(--text)
+}
+html[data-theme]:not([data-theme="default"]) .top{background:var(--top-bg)}
+html[data-theme]:not([data-theme="default"]) nav{color:var(--muted)}
+html[data-theme]:not([data-theme="default"]) nav a:hover,
+html[data-theme]:not([data-theme="default"]) .eyebrow,
+html[data-theme]:not([data-theme="default"]) .genre,
+html[data-theme]:not([data-theme="default"]) .back,
+html[data-theme]:not([data-theme="default"]) .post-date,
+html[data-theme]:not([data-theme="default"]) .update-date,
+html[data-theme]:not([data-theme="default"]) .update-status,
+html[data-theme]:not([data-theme="default"]) .achievement.unlocked .achievement-status{color:var(--a)}
+html[data-theme]:not([data-theme="default"]) .mark{background:linear-gradient(145deg,var(--button-top),var(--button-bottom))}
+html[data-theme]:not([data-theme="default"]) .primary{background:linear-gradient(120deg,var(--button-top),var(--button-bottom))}
+html[data-theme]:not([data-theme="default"]) .rewards-btn,
+html[data-theme]:not([data-theme="default"]) .coming-soon,
+html[data-theme]:not([data-theme="default"]) .reward-toast{background:linear-gradient(120deg,var(--accent-soft),var(--panel-bottom));border-color:var(--a);color:var(--accent-text)}
+html[data-theme]:not([data-theme="default"]) .card,
+html[data-theme]:not([data-theme="default"]) .update-card{background:linear-gradient(150deg,var(--panel-top),var(--panel-bottom));border-color:var(--line)}
+html[data-theme]:not([data-theme="default"]) .gamebanner{background:linear-gradient(135deg,var(--accent-soft),var(--panel-top),var(--panel-bottom));color:var(--a)}
+html[data-theme]:not([data-theme="default"]) .dl,
+html[data-theme]:not([data-theme="default"]) .posts-link,
+html[data-theme]:not([data-theme="default"]) .theme-open,
+html[data-theme]:not([data-theme="default"]) .aparat-link{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text)}
+html[data-theme]:not([data-theme="default"]) .dl:hover,
+html[data-theme]:not([data-theme="default"]) .posts-link:hover,
+html[data-theme]:not([data-theme="default"]) .theme-open:hover,
+html[data-theme]:not([data-theme="default"]) .aparat-link:hover{background:var(--achievement-bg);border-color:var(--a)}
+html[data-theme]:not([data-theme="default"]) .aparat-icon{background:linear-gradient(145deg,var(--button-top),var(--button-bottom))}
+html[data-theme]:not([data-theme="default"]) .about,
+html[data-theme]:not([data-theme="default"]) .contact{border-color:var(--line)}
+html[data-theme]:not([data-theme="default"]) .detailbanner{border-color:var(--line);background:linear-gradient(125deg,var(--panel-bottom),var(--panel-top),var(--panel-bottom))}
+html[data-theme]:not([data-theme="default"]) .infoitem{border-color:var(--line);background:var(--panel)}
+html[data-theme]:not([data-theme="default"]) .post-like{border-color:var(--line);background:var(--panel);color:var(--text)}
+html[data-theme]:not([data-theme="default"]) .post-like:hover,
+html[data-theme]:not([data-theme="default"]) .post-like.liked{border-color:var(--a);background:var(--accent-soft);color:var(--accent-text)}
+html[data-theme]:not([data-theme="default"]) .update-card:before,
+html[data-theme]:not([data-theme="default"]) .progress-fill{background:linear-gradient(90deg,var(--button-bottom),var(--button-top))}
+html[data-theme]:not([data-theme="default"]) .update-version{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text)}
+html[data-theme]:not([data-theme="default"]) .rewards-panel{background:linear-gradient(145deg,var(--panel-top),var(--panel-bottom));border-color:var(--accent-border)}
+html[data-theme]:not([data-theme="default"]) .achievement{background:var(--panel);border-color:var(--line)}
+html[data-theme]:not([data-theme="default"]) .achievement.unlocked{background:var(--achievement-bg);border-color:var(--accent-border)}
+html[data-theme]:not([data-theme="default"]) .achievement.unlocked .achievement-icon{background:var(--accent-deep)}
+html[data-theme]:not([data-theme="default"]) .progress-track{background:var(--line)}
+html[data-theme]:not([data-theme="default"]) .close-rewards{background:var(--panel);border-color:var(--line);color:var(--text)}
+html[data-theme]:not([data-theme="default"]) .empty{border-color:var(--line)}
+html[data-theme]:not([data-theme="default"]) .themes-panel{background:linear-gradient(145deg,var(--panel-top),var(--panel-bottom));border-color:var(--accent-border)}
+html[data-theme]:not([data-theme="default"]) .theme-option{background:var(--panel);border-color:var(--line)}
+html[data-theme]:not([data-theme="default"]) .theme-option.active{background:var(--accent-soft);border-color:var(--a)}
+html[data-theme]:not([data-theme="default"]) .close-themes{background:var(--panel);border-color:var(--line);color:var(--text)}
+
+/* AG UPDATE LOG */
+.update-card{background:linear-gradient(150deg,#172129,#10161c);border:1px solid #293943;border-radius:17px;padding:21px;transition:.2s;position:relative;overflow:hidden}
+.update-card:before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,#168d91,#42e0ce)}
+.update-card:hover{border-color:var(--a);transform:translateY(-3px)}
+.update-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.update-version{display:inline-flex;align-items:center;background:#142c30;border:1px solid #286267;color:#8ff5e7;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:800;direction:ltr}
+.update-type{color:var(--muted);font-size:11px}
+.update-card h3{font-size:17px;margin:0 0 5px}
+.update-date{color:var(--a);font-size:11px;margin-bottom:12px}
+.update-text{color:var(--muted);font-size:13px;white-space:pre-wrap;margin:0}
+.update-footer{border-top:1px solid #26343d;margin-top:17px;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#84949b;font-size:11px}
+.update-status{color:#8ff5e7}
+
+/* AG Rewards */
+.rewards-overlay{position:fixed;inset:0;background:#000b;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}
+.rewards-overlay.show{display:flex;animation:fadeIn .2s ease}
+.rewards-panel{width:100%;max-width:540px;max-height:85vh;overflow-y:auto;background:linear-gradient(145deg,#17232b,#0d141a);border:1px solid #31515a;border-radius:20px;padding:23px;box-shadow:0 20px 80px #0009;animation:panelIn .25s ease}
+.rewards-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rewards-head h2{margin:0;font-size:24px}
+.close-rewards{width:35px;height:35px;border-radius:10px;border:1px solid var(--line);background:#172129;color:white;cursor:pointer;font-size:20px}
+.rewards-subtitle{color:var(--muted);font-size:13px;margin:4px 0 18px}
+.progress-info{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:8px}
+.progress-track{height:9px;background:#26343d;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#168d91,#42e0ce);border-radius:20px;transition:width .5s ease}
+.achievement-list{display:grid;gap:11px;margin-top:20px}
+.achievement{display:flex;align-items:center;gap:13px;padding:13px;background:#111b22;border:1px solid #263943;border-radius:13px;transition:.2s}
+.achievement.unlocked{border-color:#286267;background:linear-gradient(110deg,#142c30,#111b22)}
 .achievement-icon{width:49px;height:49px;flex-shrink:0;border-radius:13px;background:#202c33;display:grid;place-items:center;font-size:25px;filter:grayscale(1);opacity:.5}
 .achievement.unlocked .achievement-icon{background:#1b4145;filter:none;opacity:1}
 .achievement-info{flex:1;min-width:0}
@@ -112,30 +220,20 @@ footer{max-width:1120px;margin:auto;border-top:1px solid var(--line);padding:25p
 .toast-icon{font-size:30px}
 .toast-text strong{display:block;font-size:13px}
 .toast-text small{color:#a7c7c7;font-size:11px}
-.themes-options{display:grid;gap:10px}
-.theme-options{display:grid;gap:10px}
-.theme-option{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);background:#172229;color:var(--text);border-radius:13px;cursor:pointer;text-align:right;transition:.2s}
-.theme-option:hover{border-color:#36d6c366}
-.theme-option.active{border-color:var(--a);background:#17302f}
-.theme-swatch{width:43px;height:43px;flex-shrink:0;border-radius:12px;background:var(--swatch-accent);display:grid;place-items:center}
-.theme-swatch span{width:23px;height:23px;border-radius:7px;background:var(--swatch-accent);border:3px solid #ffffff99;box-shadow:0 0 0 3px #0004}
-.theme-option-name{display:block;font-size:13px;font-weight:900}
-.theme-option-desc{display:block;font-size:10px;color:var(--muted)}
-.theme-check{margin-right:auto;color:var(--a);font-size:18px;font-weight:900}
-:root[data-theme="ocean"]{--a:#6da7ff;--bg:#080f1c;--panel:#101b2b;--panel2:#17263a;--line:#263c58}
-:root[data-theme="purple"]{--a:#bd83ff;--bg:#100b18;--panel:#1a1226;--panel2:#241a32;--line:#3a2a4d}
-:root[data-theme="crimson"]{--a:#ff6577;--bg:#160b0e;--panel:#211216;--panel2:#2b191e;--line:#4b2932}
-:root[data-theme="gray"]{--a:#b9c1c9;--bg:#101214;--panel:#191d20;--panel2:#22282c;--line:#343c42}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes panelIn{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:650px){
-.top{flex-wrap:wrap}
-nav{gap:12px;flex-wrap:wrap;font-size:12px}
-.hero{padding:75px 10px}
-.heading h2,.about h2{font-size:24px}
-main{padding:0 17px}
-footer{gap:10px;flex-wrap:wrap}
-.rewards-btn{bottom:15px;left:15px;padding:9px 13px;font-size:12px}
+nav{gap:9px;flex-wrap:wrap;justify-content:flex-end}
+nav a{font-size:12px}
+.hero{padding:75px 5px}
+footer{flex-direction:column;gap:6px}
+main{padding:0 16px}
+.detailbanner{height:190px}
+.rewards-panel{padding:17px}
+.achievement{gap:9px;padding:10px}
+.achievement-icon{width:43px;height:43px}
+.achievement-status{font-size:10px}
+.rewards-btn{bottom:15px;left:15px;font-size:12px;padding:9px 13px}
 }
 </style>
 </head>
@@ -146,8 +244,6 @@ footer{gap:10px;flex-wrap:wrap}
 <nav>
 <a href="./#games">بازی‌ها</a>
 <a href="./#about">درباره</a>
-<a class="posts-link" href="?page=posts">📰 AG POSTS</a>
-<a class="posts-link" href="?page=updates">🛠 AG UPDATE LOG</a>
 <button class="theme-open" id="openThemes" type="button">🎨 AG THEMES</button>
 </nav>
 </header>
@@ -335,30 +431,11 @@ type:"WEBSITE UPDATE",
 title:"بالاخره بخش برسی آپدیت های سایت اضافه شد",
 date:"۲۶ آذر ۱۴۰۵",
 text:"بخش AG UPDATE LOG به سایت ArianGames اضافه شد! از این به بعد می‌تونید تاریخچه تغییرات و به‌روزرسانی‌های سایت و بازی‌ها رو از این قسمت دنبال کنید. این اولین آپدیت رسمی ثبت‌شده در این بخشه. 💚"
-},
-{
-id:"ag_themes_update",
-version:"UPDATE #002",
-type:"WEBSITE UPDATE",
-title:"اضافه شدن قابلیت تغییر تم سایت (AG THEMES)",
-date:"۲۸ آذر ۱۴۰۵",
-text:"قابلیت جدید AG THEMES به سایت ArianGames اضافه شد! از این به بعد بازدیدکنندگان می‌تونن از بین پنج تم رنگی مختلف، ظاهر موردعلاقه خودشون رو انتخاب کنن. انتخاب هر تم به‌صورت جداگانه برای هر کاربر ذخیره می‌شه و روی ظاهر سایت برای بقیه کاربران تأثیری نداره. این قابلیت با هدف شخصی‌سازی تجربه بازدید از ArianGames اضافه شده! 💚"
 }
 ];
 
 const $=id=>document.getElementById(id);
 $('year').textContent=new Date().getFullYear();
-
-function esc(s=''){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function safeUrl(value){
-try{
-const u=new URL(value,location.href);
-return ['https:','http:'].includes(u.protocol)?u.href:'';
-}catch{return '';}
-}
 
 /* سیستم AG THEMES */
 const THEME_KEY='ariangames_theme_v1';
@@ -418,6 +495,17 @@ applyTheme(button.getAttribute('data-theme-choice'));
 });
 
 applyTheme(currentTheme);
+
+function esc(s=''){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function safeUrl(value){
+try{
+const u=new URL(value,location.href);
+return ['https:','http:'].includes(u.protocol)?u.href:'';
+}catch{return '';}
+}
 
 /* سیستم AG Rewards */
 const REWARD_KEY='ariangames_rewards_v1';
@@ -544,84 +632,6 @@ ${g.comingSoon
 `).join('')||'<div class="empty">هنوز بازی‌ای اضافه نشده است.</div>';
 }
 
-function renderDetail(g){
-$('home').hidden=true;
-$('detail').hidden=false;
-
-const links=(g.downloads||[]).map(d=>{
-const url=safeUrl(d.url);
-return url?`<a class="primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">دانلود برای ${esc(d.label||'PC')} ↗</a>`:'';
-}).join('');
-
-$('detail').innerHTML=`
-<a class="back" href="./">← بازگشت به همه بازی‌ها</a>
-<div class="detailbanner"><img src="${esc(safeUrl(g.banner))}" alt="${esc(g.title)}" fetchpriority="high"></div>
-<div class="eyebrow">ARIANGAMES ORIGINAL GAME</div>
-<h1>${esc(g.title)}</h1>
-<div class="genre">${esc(g.genre)}</div>
-<p class="detailtext">${esc(g.description)}</p>
-<div class="detailinfo">
-<span class="infoitem">سازنده: ArianGames</span>
-<span class="infoitem">پلتفرم: ${esc(g.platform)}</span>
-<span class="infoitem">ژانر: ${esc(g.genre)}</span>
-</div>
-<div class="detailactions">${links||'<span class="desc">لینک دانلود به‌زودی اضافه می‌شود.</span>'}</div>
-`;
-
-document.title=g.title+' | ArianGames';
-unlockAchievement('gamer');
-}
-
-/* دستاورد بازدید از درباره، فقط در صفحه اصلی */
-const params=new URLSearchParams(location.search);
-const gameId=params.get('game');
-const page=params.get('page');
-
-if(!gameId&&!page){
-const aboutSection=$('about');
-if(aboutSection&&'IntersectionObserver'in window){
-const aboutObserver=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-unlockAchievement('explorer');
-aboutObserver.disconnect();
-}
-});
-},{threshold:.35});
-aboutObserver.observe(aboutSection);
-}
-}
-
-/* دستاورد آپارات */
-$('aparatLink').addEventListener('click',()=>unlockAchievement('aparat'));
-
-renderHome();
-
-if(page==='posts'){
-$('home').hidden=true;
-$('detail').hidden=true;
-$('postsPage').hidden=false;
-renderPosts();
-document.title='AG POSTS | ArianGames';
-}
-else if(page==='updates'){
-$('home').hidden=true;
-$('detail').hidden=true;
-$('postsPage').hidden=true;
-$('updatesPage').hidden=false;
-renderUpdates();
-document.title='AG UPDATE LOG | ArianGames';
-}
-else if(gameId){
-const selected=GAMES.find(g=>g.id===gameId);
-if(selected&&!selected.comingSoon)renderDetail(selected);
-else{
-$('home').hidden=true;
-$('detail').hidden=false;
-$('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این بازی هنوز منتشر نشده است.</h2><p class="desc">به‌زودی منتظر Silent Night: Midnight Pizza باشید! 🍕</p>';
-}
-}
-
 /* سیستم لایک AG POSTS */
 const POST_LIKE_KEY='ariangames_post_likes_v1';
 
@@ -724,11 +734,89 @@ $('updatesGrid').innerHTML=UPDATES.map(update=>`
 <div class="update-date">📅 ${esc(update.date)}</div>
 <p class="update-text">${esc(update.text)}</p>
 <div class="update-footer">
-<span>ArianGames</span>
+<span> ArianGames </span>
 <span class="update-status">✓ ثبت‌شده</span>
 </div>
 </article>
 `).join('');
+}
+
+function renderDetail(g){
+$('home').hidden=true;
+$('detail').hidden=false;
+
+const links=(g.downloads||[]).map(d=>{
+const url=safeUrl(d.url);
+return url?`<a class="primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">دانلود برای ${esc(d.label||'PC')} ↗</a>`:'';
+}).join('');
+
+$('detail').innerHTML=`
+<a class="back" href="./">← بازگشت به همه بازی‌ها</a>
+<div class="detailbanner"><img src="${esc(safeUrl(g.banner))}" alt="${esc(g.title)}" fetchpriority="high"></div>
+<div class="eyebrow">ARIANGAMES ORIGINAL GAME</div>
+<h1>${esc(g.title)}</h1>
+<div class="genre">${esc(g.genre)}</div>
+<p class="detailtext">${esc(g.description)}</p>
+<div class="detailinfo">
+<span class="infoitem">سازنده: ArianGames</span>
+<span class="infoitem">پلتفرم: ${esc(g.platform)}</span>
+<span class="infoitem">ژانر: ${esc(g.genre)}</span>
+</div>
+<div class="detailactions">${links||'<span class="desc">لینک دانلود به‌زودی اضافه می‌شود.</span>'}</div>
+`;
+
+document.title=g.title+' | ArianGames';
+unlockAchievement('gamer');
+}
+
+/* دستاورد بازدید از درباره، فقط در صفحه اصلی */
+const params=new URLSearchParams(location.search);
+const gameId=params.get('game');
+const page=params.get('page');
+
+if(!gameId&&!page){
+const aboutSection=$('about');
+if(aboutSection&&'IntersectionObserver'in window){
+const aboutObserver=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+unlockAchievement('explorer');
+aboutObserver.disconnect();
+}
+});
+},{threshold:.35});
+aboutObserver.observe(aboutSection);
+}
+}
+
+/* دستاورد آپارات */
+$('aparatLink').addEventListener('click',()=>unlockAchievement('aparat'));
+
+renderHome();
+
+if(page==='posts'){
+$('home').hidden=true;
+$('detail').hidden=true;
+$('postsPage').hidden=false;
+renderPosts();
+document.title='AG POSTS | ArianGames';
+}
+else if(page==='updates'){
+$('home').hidden=true;
+$('detail').hidden=true;
+$('postsPage').hidden=true;
+$('updatesPage').hidden=false;
+renderUpdates();
+document.title='AG UPDATE LOG | ArianGames';
+}
+else if(gameId){
+const selected=GAMES.find(g=>g.id===gameId);
+if(selected&&!selected.comingSoon)renderDetail(selected);
+else{
+$('home').hidden=true;
+$('detail').hidden=false;
+$('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این بازی هنوز منتشر نشده است.</h2><p class="desc">به‌زودی منتظر Silent Night: Midnight Pizza باشید! 🍕</p>';
+}
 }
 </script>
 </body>
