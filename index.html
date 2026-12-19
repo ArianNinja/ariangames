@@ -79,6 +79,108 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,20px);display:flex;
 .post-like.liked{border-color:#36d6c3;background:#173b3b;color:#8ff5e7}
 .post-like .heart{font-size:17px;line-height:1}
 
+/* AG THEMES */
+.theme-open{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border:1px solid #286267;border-radius:9px;background:#142c30;color:#b9fff4;font-size:12px;font-weight:800;cursor:pointer;transition:.2s}
+.theme-open:hover{background:#1b4145;border-color:var(--a);transform:translateY(-2px)}
+.themes-overlay{position:fixed;inset:0;background:#000b;z-index:80;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}
+.themes-overlay.show{display:flex;animation:fadeIn .2s ease}
+.themes-panel{width:100%;max-width:520px;max-height:85vh;overflow-y:auto;background:linear-gradient(145deg,#17232b,#0d141a);border:1px solid #31515a;border-radius:20px;padding:23px;box-shadow:0 20px 80px #0009;animation:panelIn .25s ease}
+.themes-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.themes-head h2{margin:0;font-size:23px}
+.close-themes{width:35px;height:35px;border-radius:10px;border:1px solid var(--line);background:#172129;color:white;cursor:pointer;font-size:20px}
+.themes-subtitle{color:var(--muted);font-size:13px;margin:5px 0 18px}
+.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.theme-option{display:flex;align-items:center;gap:11px;min-width:0;padding:12px;border:1px solid #35464e;border-radius:13px;background:#111b22;color:var(--text);cursor:pointer;text-align:right;transition:.2s}
+.theme-option:hover{transform:translateY(-2px);border-color:var(--a)}
+.theme-option.active{border-color:var(--a);background:#142c30;box-shadow:0 0 0 1px var(--a) inset}
+.theme-swatch{width:39px;height:39px;flex-shrink:0;border-radius:11px;border:1px solid #ffffff30;display:grid;place-items:center}
+.theme-swatch span{width:16px;height:16px;border-radius:50%;background:var(--swatch-accent);box-shadow:0 0 12px var(--swatch-accent)}
+.theme-option-name{display:block;font-size:13px;font-weight:800}
+.theme-option-desc{display:block;font-size:10px;color:var(--muted)}
+.theme-check{margin-right:auto;color:var(--a);font-weight:900}
+@media(max-width:650px){
+ .theme-options{grid-template-columns:1fr}
+ .themes-panel{padding:17px}
+ .theme-open{font-size:11px;padding:5px 9px}
+}
+
+/* پالت‌های جایگزین؛ تم پیش‌فرض فیروزه‌ای بدون تغییر باقی می‌ماند */
+html[data-theme="ocean"]{
+ --bg:#080f1c;--panel:#101c2c;--line:#263b55;--text:#edf4ff;--muted:#9aadc5;--a:#6da7ff;
+ --glow:#122b50;--accent-deep:#245da8;--accent-soft:#142c49;--accent-border:#315b8b;--accent-text:#c6ddff;
+ --panel-top:#18283b;--panel-bottom:#101a29;--button-top:#79b2ff;--button-bottom:#3677d6;
+ --top-bg:#080f1ce8;--achievement-bg:#142c49;--toast-bg:#142c49;
+}
+html[data-theme="purple"]{
+ --bg:#100b18;--panel:#1a1424;--line:#3b2b50;--text:#f6efff;--muted:#b6a5c9;--a:#bd83ff;
+ --glow:#2a1740;--accent-deep:#7441a8;--accent-soft:#2a1b3d;--accent-border:#65428a;--accent-text:#e3c9ff;
+ --panel-top:#261a35;--panel-bottom:#171020;--button-top:#d0a0ff;--button-bottom:#874acb;
+ --top-bg:#100b18e8;--achievement-bg:#2a1b3d;--toast-bg:#2a1b3d;
+}
+html[data-theme="crimson"]{
+ --bg:#160b0e;--panel:#211216;--line:#4a2a32;--text:#fff0f2;--muted:#c5a5aa;--a:#ff6577;
+ --glow:#3d151c;--accent-deep:#a83245;--accent-soft:#391820;--accent-border:#87404e;--accent-text:#ffd0d6;
+ --panel-top:#321920;--panel-bottom:#1d1014;--button-top:#ff8290;--button-bottom:#c43d55;
+ --top-bg:#160b0ee8;--achievement-bg:#391820;--toast-bg:#391820;
+}
+html[data-theme="gray"]{
+ --bg:#101214;--panel:#1a1e22;--line:#394148;--text:#f0f2f4;--muted:#a5adb4;--a:#b9c1c9;
+ --glow:#292e33;--accent-deep:#606a73;--accent-soft:#292f35;--accent-border:#59636c;--accent-text:#e2e7eb;
+ --panel-top:#292f35;--panel-bottom:#171a1e;--button-top:#d2d8de;--button-bottom:#7e8993;
+ --top-bg:#101214e8;--achievement-bg:#292f35;--toast-bg:#292f35;
+}
+html[data-theme="ocean"] body,html[data-theme="purple"] body,html[data-theme="crimson"] body,html[data-theme="gray"] body{
+ background:radial-gradient(ellipse at 50% -25%,var(--glow) 0,transparent 48%),var(--bg);color:var(--text)
+}
+html[data-theme]:not([data-theme="default"]) .top{background:var(--top-bg)}
+html[data-theme]:not([data-theme="default"]) nav{color:var(--muted)}
+html[data-theme]:not([data-theme="default"]) nav a:hover,
+html[data-theme]:not([data-theme="default"]) .eyebrow,
+html[data-theme]:not([data-theme="default"]) .genre,
+html[data-theme]:not([data-theme="default"]) .back,
+html[data-theme]:not([data-theme="default"]) .post-date,
+html[data-theme]:not([data-theme="default"]) .update-date,
+html[data-theme]:not([data-theme="default"]) .update-status,
+html[data-theme]:not([data-theme="default"]) .achievement.unlocked .achievement-status{color:var(--a)}
+html[data-theme]:not([data-theme="default"]) .mark{background:linear-gradient(145deg,var(--button-top),var(--button-bottom))}
+html[data-theme]:not([data-theme="default"]) .primary{background:linear-gradient(120deg,var(--button-top),var(--button-bottom))}
+html[data-theme]:not([data-theme="default"]) .rewards-btn,
+html[data-theme]:not([data-theme="default"]) .coming-soon,
+html[data-theme]:not([data-theme="default"]) .reward-toast{background:linear-gradient(120deg,var(--accent-soft),var(--panel-bottom));border-color:var(--a);color:var(--accent-text)}
+html[data-theme]:not([data-theme="default"]) .card,
+html[data-theme]:not([data-theme="default"]) .update-card{background:linear-gradient(150deg,var(--panel-top),var(--panel-bottom));border-color:var(--line)}
+html[data-theme]:not([data-theme="default"]) .gamebanner{background:linear-gradient(135deg,var(--accent-soft),var(--panel-top),var(--panel-bottom));color:var(--a)}
+html[data-theme]:not([data-theme="default"]) .dl,
+html[data-theme]:not([data-theme="default"]) .posts-link,
+html[data-theme]:not([data-theme="default"]) .theme-open,
+html[data-theme]:not([data-theme="default"]) .aparat-link{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text)}
+html[data-theme]:not([data-theme="default"]) .dl:hover,
+html[data-theme]:not([data-theme="default"]) .posts-link:hover,
+html[data-theme]:not([data-theme="default"]) .theme-open:hover,
+html[data-theme]:not([data-theme="default"]) .aparat-link:hover{background:var(--achievement-bg);border-color:var(--a)}
+html[data-theme]:not([data-theme="default"]) .aparat-icon{background:linear-gradient(145deg,var(--button-top),var(--button-bottom))}
+html[data-theme]:not([data-theme="default"]) .about,
+html[data-theme]:not([data-theme="default"]) .contact{border-color:var(--line)}
+html[data-theme]:not([data-theme="default"]) .detailbanner{border-color:var(--line);background:linear-gradient(125deg,var(--panel-bottom),var(--panel-top),var(--panel-bottom))}
+html[data-theme]:not([data-theme="default"]) .infoitem{border-color:var(--line);background:var(--panel)}
+html[data-theme]:not([data-theme="default"]) .post-like{border-color:var(--line);background:var(--panel);color:var(--text)}
+html[data-theme]:not([data-theme="default"]) .post-like:hover,
+html[data-theme]:not([data-theme="default"]) .post-like.liked{border-color:var(--a);background:var(--accent-soft);color:var(--accent-text)}
+html[data-theme]:not([data-theme="default"]) .update-card:before,
+html[data-theme]:not([data-theme="default"]) .progress-fill{background:linear-gradient(90deg,var(--button-bottom),var(--button-top))}
+html[data-theme]:not([data-theme="default"]) .update-version{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent-text)}
+html[data-theme]:not([data-theme="default"]) .rewards-panel{background:linear-gradient(145deg,var(--panel-top),var(--panel-bottom));border-color:var(--accent-border)}
+html[data-theme]:not([data-theme="default"]) .achievement{background:var(--panel);border-color:var(--line)}
+html[data-theme]:not([data-theme="default"]) .achievement.unlocked{background:var(--achievement-bg);border-color:var(--accent-border)}
+html[data-theme]:not([data-theme="default"]) .achievement.unlocked .achievement-icon{background:var(--accent-deep)}
+html[data-theme]:not([data-theme="default"]) .progress-track{background:var(--line)}
+html[data-theme]:not([data-theme="default"]) .close-rewards{background:var(--panel);border-color:var(--line);color:var(--text)}
+html[data-theme]:not([data-theme="default"]) .empty{border-color:var(--line)}
+html[data-theme]:not([data-theme="default"]) .themes-panel{background:linear-gradient(145deg,var(--panel-top),var(--panel-bottom));border-color:var(--accent-border)}
+html[data-theme]:not([data-theme="default"]) .theme-option{background:var(--panel);border-color:var(--line)}
+html[data-theme]:not([data-theme="default"]) .theme-option.active{background:var(--accent-soft);border-color:var(--a)}
+html[data-theme]:not([data-theme="default"]) .close-themes{background:var(--panel);border-color:var(--line);color:var(--text)}
+
 /* AG UPDATE LOG */
 .update-card{background:linear-gradient(150deg,#172129,#10161c);border:1px solid #293943;border-radius:17px;padding:21px;transition:.2s;position:relative;overflow:hidden}
 .update-card:before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,#168d91,#42e0ce)}
@@ -142,6 +244,7 @@ main{padding:0 16px}
 <nav>
 <a href="./#games">بازی‌ها</a>
 <a href="./#about">درباره</a>
+<button class="theme-open" id="openThemes" type="button">🎨 AG THEMES</button>
 </nav>
 </header>
 
@@ -243,6 +346,38 @@ main{padding:0 16px}
 </section>
 </div>
 
+<div class="themes-overlay" id="themesOverlay" aria-hidden="true">
+<section class="themes-panel" role="dialog" aria-modal="true" aria-labelledby="themesTitle">
+<div class="themes-head">
+<h2 id="themesTitle">🎨 AG THEMES</h2>
+<button class="close-themes" id="closeThemes" type="button" aria-label="بستن">×</button>
+</div>
+<p class="themes-subtitle">رنگ موردعلاقه‌ات رو انتخاب کن؛ انتخابت فقط برای خودت ذخیره می‌شه.</p>
+<div class="theme-options">
+<button class="theme-option" type="button" data-theme-choice="default" aria-pressed="false">
+<span class="theme-swatch" style="background:#090d11;--swatch-accent:#36d6c3"><span></span></span>
+<span><span class="theme-option-name">فیروزه‌ای</span><span class="theme-option-desc">Default</span></span><span class="theme-check"></span>
+</button>
+<button class="theme-option" type="button" data-theme-choice="ocean" aria-pressed="false">
+<span class="theme-swatch" style="background:#080f1c;--swatch-accent:#6da7ff"><span></span></span>
+<span><span class="theme-option-name">آبی اقیانوسی</span><span class="theme-option-desc">Ocean</span></span><span class="theme-check"></span>
+</button>
+<button class="theme-option" type="button" data-theme-choice="purple" aria-pressed="false">
+<span class="theme-swatch" style="background:#100b18;--swatch-accent:#bd83ff"><span></span></span>
+<span><span class="theme-option-name">بنفش</span><span class="theme-option-desc">Purple</span></span><span class="theme-check"></span>
+</button>
+<button class="theme-option" type="button" data-theme-choice="crimson" aria-pressed="false">
+<span class="theme-swatch" style="background:#160b0e;--swatch-accent:#ff6577"><span></span></span>
+<span><span class="theme-option-name">قرمز</span><span class="theme-option-desc">Crimson</span></span><span class="theme-check"></span>
+</button>
+<button class="theme-option" type="button" data-theme-choice="gray" aria-pressed="false">
+<span class="theme-swatch" style="background:#101214;--swatch-accent:#b9c1c9"><span></span></span>
+<span><span class="theme-option-name">طوسی</span><span class="theme-option-desc">Gray</span></span><span class="theme-check"></span>
+</button>
+</div>
+</section>
+</div>
+
 <div class="reward-toast" id="rewardToast" role="status" aria-live="polite">
 <span class="toast-icon" id="toastIcon">🏆</span>
 <span class="toast-text">
@@ -301,6 +436,65 @@ text:"بخش AG UPDATE LOG به سایت ArianGames اضافه شد! از این
 
 const $=id=>document.getElementById(id);
 $('year').textContent=new Date().getFullYear();
+
+/* سیستم AG THEMES */
+const THEME_KEY='ariangames_theme_v1';
+const AVAILABLE_THEMES=['default','ocean','purple','crimson','gray'];
+
+function loadTheme(){
+try{
+const saved=localStorage.getItem(THEME_KEY);
+return AVAILABLE_THEMES.includes(saved)?saved:'default';
+}catch{return 'default';}
+}
+
+let currentTheme=loadTheme();
+
+function applyTheme(theme){
+if(!AVAILABLE_THEMES.includes(theme))theme='default';
+currentTheme=theme;
+
+if(theme==='default')document.documentElement.removeAttribute('data-theme');
+else document.documentElement.setAttribute('data-theme',theme);
+
+try{localStorage.setItem(THEME_KEY,theme);}
+catch(e){console.warn('ذخیره تم امکان‌پذیر نبود.',e);}
+
+document.querySelectorAll('[data-theme-choice]').forEach(button=>{
+const active=button.getAttribute('data-theme-choice')===theme;
+button.classList.toggle('active',active);
+button.setAttribute('aria-pressed',active?'true':'false');
+const check=button.querySelector('.theme-check');
+if(check)check.textContent=active?'✓':'';
+});
+}
+
+function openThemes(){
+applyTheme(currentTheme);
+$('themesOverlay').classList.add('show');
+$('themesOverlay').setAttribute('aria-hidden','false');
+$('closeThemes').focus();
+}
+
+function closeThemes(){
+$('themesOverlay').classList.remove('show');
+$('themesOverlay').setAttribute('aria-hidden','true');
+$('openThemes').focus();
+}
+
+$('openThemes').addEventListener('click',openThemes);
+$('closeThemes').addEventListener('click',closeThemes);
+$('themesOverlay').addEventListener('click',e=>{
+if(e.target===$('themesOverlay'))closeThemes();
+});
+
+document.querySelectorAll('[data-theme-choice]').forEach(button=>{
+button.addEventListener('click',()=>{
+applyTheme(button.getAttribute('data-theme-choice'));
+});
+});
+
+applyTheme(currentTheme);
 
 function esc(s=''){
 return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -411,6 +605,7 @@ if(e.target===$('rewardsOverlay'))closeRewards();
 
 document.addEventListener('keydown',e=>{
 if(e.key==='Escape'&&$('rewardsOverlay').classList.contains('show'))closeRewards();
+if(e.key==='Escape'&&$('themesOverlay').classList.contains('show'))closeThemes();
 });
 
 if(!unlocked.first_visit)unlockAchievement('first_visit');
