@@ -225,17 +225,15 @@ html[data-theme]:not([data-theme="default"]) .close-themes{background:var(--pane
 @media(max-width:650px){
 nav{gap:9px;flex-wrap:wrap;justify-content:flex-end}
 nav a{font-size:12px}
-.hero{padding:75px 5px}
-footer{flex-direction:column;gap:6px}
+.hero{padding:75px 10px}
+.hero h1{font-size:38px}
+.heading h2,.about h2{font-size:24px}
 main{padding:0 16px}
-.detailbanner{height:190px}
-.rewards-panel{padding:17px}
-.achievement{gap:9px;padding:10px}
-.achievement-icon{width:43px;height:43px}
-.achievement-status{font-size:10px}
-.rewards-btn{bottom:15px;left:15px;font-size:12px;padding:9px 13px}
+footer{gap:10px;flex-wrap:wrap}
+.rewards-btn{bottom:14px;left:14px;padding:9px 13px;font-size:12px}
 }
 </style>
+</head>
 </head>
 <body>
 
@@ -398,23 +396,24 @@ description:"این بازی یک بازی ترسناک ایندی اپیزود�
 platform:"Windows",
 banner:BANNER,
 downloads:[
-{label:"PC",url:"https://drive.google.com/uc?export=download&id=1Ye92BP3omcg91MBU2seYlm5hXrPd21j"}
+{label:"PC",url:"https://drive.google.com/uc?export=download&id=1Ye92BP3omcg91MBU2seYlm5hXrPd21j5"}
 ]
 },
 {
- id:"raven",
- title:"Nights At Raven",
- genre:"Horror • FNaF • Fan Game",
- description:"Nights At Raven یک فن گیم فناف ایرانی است که باید ۵ شب درکنار انیماترونیک ها زنده بمونی و داستان بازی رو کشف کنی",
- platform:"Windows",
- banner:"https://m.gjcdn.net/fireside-post-image/700/55248907-batdfur4-v4.webp",
- downloads:[
-  {label:"PC - Demo",url:"https://gamejolt.com/games/Raven/1121792"}
- ]
+id:"raven",
+title:"Nights At Raven",
+genre:"Horror • FNaF • Fan Game",
+description:"Nights At Raven یک فن گیم فناف ایرانی است که باید ۵ شب درکنار انیماترونیک ها زنده بمونی و داستان بازی رو کشف کنی",
+platform:"Windows",
+banner:"https://m.gjcdn.net/fireside-post-image/700/55248907-batdfur4-v4.webp",
+downloads:[
+{label:"PC - Demo",url:"https://gamejolt.com/games/Raven/1121792"}
+]
 }
+];
 
 const POSTS=[
-{
+ {
 id:"first_post",
 title:"شروع رسمی فعالیت ArianGames!",
 date:"۲۵ آذر ۱۴۰۵",
@@ -442,7 +441,8 @@ date:"۲۸ آذر ۱۴۰۵",
 text:"قابلیت جدید AG THEMES به سایت ArianGames اضافه شد! از این به بعد بازدیدکنندگان می‌تونن از بین پنج تم رنگی مختلف، ظاهر موردعلاقه خودشون رو انتخاب کنن. انتخاب هر تم به‌صورت جداگانه برای هر کاربر ذخیره می‌شه و روی ظاهر سایت برای بقیه کاربران تأثیری نداره. این قابلیت با هدف شخصی‌سازی تجربه بازدید از ArianGames اضافه شده! 💚"
 }
 ];
- const $=id=>document.getElementById(id);
+
+const $=id=>document.getElementById(id);
 $('year').textContent=new Date().getFullYear();
 
 /* سیستم AG THEMES */
@@ -514,8 +514,7 @@ const u=new URL(value,location.href);
 return ['https:','http:'].includes(u.protocol)?u.href:'';
 }catch{return '';}
 }
-
-/* سیستم AG Rewards */
+ /* سیستم AG Rewards */
 const REWARD_KEY='ariangames_rewards_v1';
 
 const ACHIEVEMENTS=[
@@ -667,8 +666,7 @@ button.innerHTML=liked
 ?'<span class="heart">💚</span> لایک شد'
 :'<span class="heart">🤍</span> لایک';
 }
-
-/* نمایش پست‌ها */
+ /* نمایش پست‌ها */
 function renderPosts(){
 $('postCount').textContent=POSTS.length.toLocaleString('fa-IR')+' پست';
 
@@ -717,7 +715,8 @@ updateLikeButton(button,!!postLikes[id]);
 });
 });
 }
- /* نمایش تاریخچه آپدیت‌ها */
+
+/* نمایش تاریخچه آپدیت‌ها */
 function renderUpdates(){
 $('updateCount').textContent=UPDATES.length.toLocaleString('fa-IR')+' آپدیت';
 
@@ -741,14 +740,13 @@ $('updatesGrid').innerHTML=UPDATES.map(update=>`
 <div class="update-date">📅 ${esc(update.date)}</div>
 <p class="update-text">${esc(update.text)}</p>
 <div class="update-footer">
-<span> ArianGames </span>
+<span>ArianGames</span>
 <span class="update-status">✓ ثبت‌شده</span>
 </div>
 </article>
 `).join('');
 }
-
-function renderDetail(g){
+ function renderDetail(g){
 $('home').hidden=true;
 $('detail').hidden=false;
 
@@ -822,7 +820,7 @@ if(selected&&!selected.comingSoon)renderDetail(selected);
 else{
 $('home').hidden=true;
 $('detail').hidden=false;
-$('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این بازی هنوز منتشر نشده است.</h2><p class="desc">این بازی در حال حاضر در دسترس نیست.</p>';
+$('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این بازی هنوز منتشر نشده است.</h2><p class="desc">این بازی در حال حاضر در دسترس نیست. برای مشاهده بازی‌های منتشرشده به صفحه اصلی برگردید.</p>';
 }
 }
 </script>
