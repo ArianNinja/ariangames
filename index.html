@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -399,17 +398,19 @@ description:"این بازی یک بازی ترسناک ایندی اپیزود�
 platform:"Windows",
 banner:BANNER,
 downloads:[
-{label:"PC",url:"https://drive.google.com/uc?export=download&id=1Ye92BP3omcg91MBU2seYlm5hXrPd21j5"}
+{label:"PC",url:"https://drive.google.com/uc?export=download&id=1Ye92BP3omcg91MBU2seYlm5hXrPd21j"}
 ]
 },
 {
-id:"midnightpizza",
-title:"Silent Night: Midnight Pizza",
+id:"raven",
+title:"Nights At Raven",
 genre:"Horror • Indie",
-description:"اپیزود دوم از سری بازی ترسناک ایندی Silent Night. اسم این اپیزود Midnight Pizza است.",
-platform:"به‌زودی",
-banner:"https://m.gjcdn.net/fireside-post-image/700/54201541-w5c7t3mf-v4.webp",
-comingSoon:true
+description:"در Nights At Raven باید در طول شب مراقب انیماترونیک‌ها باشی و برای زنده ماندن تلاش کنی. نسخه فعلی بازی به‌صورت دمو منتشر شده است.",
+platform:"Windows",
+banner:"https://m.gjcdn.net/fireside-post-image/700/55248907-batdfur4-v4.webp",
+downloads:[
+{label:"PC - Demo",url:"https://gamejolt.com/games/Raven/1121792"}
+]
 }
 ];
 
@@ -442,8 +443,7 @@ date:"۲۸ آذر ۱۴۰۵",
 text:"قابلیت جدید AG THEMES به سایت ArianGames اضافه شد! از این به بعد بازدیدکنندگان می‌تونن از بین پنج تم رنگی مختلف، ظاهر موردعلاقه خودشون رو انتخاب کنن. انتخاب هر تم به‌صورت جداگانه برای هر کاربر ذخیره می‌شه و روی ظاهر سایت برای بقیه کاربران تأثیری نداره. این قابلیت با هدف شخصی‌سازی تجربه بازدید از ArianGames اضافه شده! 💚"
 }
 ];
-
-const $=id=>document.getElementById(id);
+ const $=id=>document.getElementById(id);
 $('year').textContent=new Date().getFullYear();
 
 /* سیستم AG THEMES */
@@ -718,8 +718,7 @@ updateLikeButton(button,!!postLikes[id]);
 });
 });
 }
-
-/* نمایش تاریخچه آپدیت‌ها */
+ /* نمایش تاریخچه آپدیت‌ها */
 function renderUpdates(){
 $('updateCount').textContent=UPDATES.length.toLocaleString('fa-IR')+' آپدیت';
 
@@ -824,7 +823,7 @@ if(selected&&!selected.comingSoon)renderDetail(selected);
 else{
 $('home').hidden=true;
 $('detail').hidden=false;
-$('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این بازی هنوز منتشر نشده است.</h2><p class="desc">به‌زودی منتظر Silent Night: Midnight Pizza باشید! 🍕</p>';
+$('detail').innerHTML='<a class="back" href="./">← بازگشت</a><h2>این بازی هنوز منتشر نشده است.</h2><p class="desc">این بازی در حال حاضر در دسترس نیست.</p>';
 }
 }
 </script>
